@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LSAT Recall: spaced-repetition flashcards for LR and RC</title>
+<meta name="description" content="Stop re-reading. LSAT Recall quizzes you on Logical Reasoning and Reading Comprehension and brings each card back right before you'd forget it. By Valedictorian Prep.">
+<link rel="canonical" href="https://saad-trihi.github.io/lsat-recall/">
+<meta property="og:site_name" content="LSAT Recall">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saad-trihi.github.io/lsat-recall/">
+<meta property="og:title" content="LSAT Recall: Stop re-reading. Start remembering the LSAT.">
+<meta property="og:description" content="Flashcards and quizzes for LSAT Logical Reasoning and Reading Comprehension, scheduled to come back right before you'd forget them.">
+<meta property="og:image" content="https://saad-trihi.github.io/lsat-recall/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LSAT Recall: Stop re-reading. Start remembering the LSAT.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LSAT Recall: Stop re-reading. Start remembering the LSAT.">
+<meta name="twitter:description" content="Flashcards and quizzes for LSAT Logical Reasoning and Reading Comprehension, scheduled to come back right before you'd forget them.">
+<meta name="twitter:image" content="https://saad-trihi.github.io/lsat-recall/og-image.jpg">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LSAT Recall"><meta name="theme-color" content="#0a1530">
+<link rel="preload" href="font-inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is LSAT Recall?", "acceptedAnswer": {"@type": "Answer", "text": "A study app from Valedictorian Prep for the LSAT. It has flashcards and quizzes for Logical Reasoning and Reading Comprehension, a week-by-week study plan, and a schedule that brings each card back right before you'd forget it."}}, {"@type": "Question", "name": "How is this different from re-reading my notes?", "acceptedAnswer": {"@type": "Answer", "text": "Re-reading feels productive but fades fast. LSAT Recall asks you questions instead, and schedules each card to return just before you would forget it. Cards you know well wait longer. Cards you miss come back sooner."}}, {"@type": "Question", "name": "How do the questions work?", "acceptedAnswer": {"@type": "Answer", "text": "New cards usually start as multiple choice or true/false. As you get a card right more often, it shifts toward typing the answer yourself. After each answer you say whether you knew it or guessed, and that decides when the card returns."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Access is provided through Valedictorian Prep. For pricing or access questions, email lsat@valedictorianprep.com."}}, {"@type": "Question", "name": "Do I need a study plan?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can open any deck whenever you like. If you want structure, start a 12-week plan for Logical Reasoning or Reading Comprehension. You can switch to a faster pace or a two-week cram mode at any time."}}, {"@type": "Question", "name": "Does it cover logic games?", "acceptedAnswer": {"@type": "Answer", "text": "No. The current LSAT no longer has a logic games section, so LSAT Recall focuses on Logical Reasoning and Reading Comprehension."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works in any modern browser on a phone, tablet or laptop, and your progress follows your account. You can also add it to your home screen from your browser's menu to open it like an app."}}, {"@type": "Question", "name": "Who can see my progress?", "acceptedAnswer": {"@type": "Answer", "text": "You can see all of it. Your tutor at Valedictorian Prep can also see how you are doing so they can help you, and nobody else can."}}, {"@type": "Question", "name": "Why do I have to confirm my email?", "acceptedAnswer": {"@type": "Answer", "text": "It keeps your progress tied to you and stops other people from creating accounts with your address. It takes one click on the link we send. If you continue with Google, your email is already verified and there is nothing to confirm."}}, {"@type": "Question", "name": "I did not get the confirmation email. What now?", "acceptedAnswer": {"@type": "Answer", "text": "Check your spam or promotions folder first, then press Resend on the confirmation screen. If it still does not arrive, write to lsat@valedictorianprep.com."}}, {"@type": "Question", "name": "I forgot my password.", "acceptedAnswer": {"@type": "Answer", "text": "Choose Forgot password on the sign-in form and enter your email. We will send a link to set a new one."}}]}</script>
+<script>document.documentElement.className+=" js"</script>
+<style>
+@font-face{font-family:"Inter";src:url(font-inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(font-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(font-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{--navy:#0a1530;--navy2:#10244d;--ink:#141b2d;--ink2:#4a5468;--mute:#6b7488;--bg:#f6f7fb;--line:#e4e7f0;--indigo:#4255ff;--indigo-d:#3345e0;--gold:#f2b632;--ok:#14935f;--bad:#e5484d;
+--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+--shadow:0 1px 2px rgba(10,21,48,.05),0 24px 48px -20px rgba(10,21,48,.22)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{max-width:100%}img{height:auto;display:block}
+a{color:var(--indigo-d)}
+h1,h2,h3,p,ul{margin-top:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-64px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;z-index:100;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #8da2ff;outline-offset:2px;border-radius:6px}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px/1 var(--sans);border:0;border-radius:12px;padding:16px 26px;cursor:pointer;text-decoration:none;color:var(--navy);background:var(--gold);transition:transform .15s,box-shadow .15s,background .15s;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -10px rgba(242,182,50,.8)}
+.btn:hover{background:#f7c24d;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn[disabled]{opacity:.6;cursor:not-allowed;transform:none}
+.btn.sm{padding:10px 16px;font-size:14.5px;border-radius:10px}
+.btn.lg{padding:18px 32px;font-size:17px}
+.btn.full{width:100%}
+.btn.dark{background:var(--navy);color:#fff;box-shadow:none}
+.btn.dark:hover{background:#16295a}
+.btn.line{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.btn.line:hover{border-color:#c7cde0;background:#fff}
+.btn.ghost{background:transparent;color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.linkbtn{background:none;border:0;padding:0;font:600 inherit/inherit var(--sans);color:var(--indigo-d);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .25s,box-shadow .25s}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--sans);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--indigo);color:#fff;display:grid;place-items:center;font:800 18px var(--sans)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a.l{color:#cfd8ee;text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px;transition:background .15s,color .15s}
+.nav a.l:hover{color:#fff;background:rgba(255,255,255,.09)}
+.nav .btn{margin-left:8px}
+.top.s{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.5) blur(12px);backdrop-filter:saturate(1.5) blur(12px);box-shadow:0 1px 0 var(--line)}
+.top.s .brand{color:var(--ink)}
+.top.s .nav a.l{color:var(--ink2)}
+.top.s .nav a.l:hover{color:var(--ink);background:#eef0f7}
+
+/* hero */
+.hero{position:relative;color:#fff;padding:128px 0 132px;overflow:hidden;background:radial-gradient(900px 520px at 88% -8%,rgba(66,85,255,.45),transparent 62%),radial-gradient(720px 480px at -8% 108%,rgba(242,182,50,.14),transparent 60%),linear-gradient(180deg,#091330 0%,#10244d 72%,#12295a 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);mask-image:linear-gradient(180deg,#000,transparent 78%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:64px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font:600 13px var(--sans);color:#dbe3f7}
+.eyebrow .logo{width:22px;height:22px;border-radius:7px;font-size:12px}
+.hero h1{text-wrap:balance;font:400 clamp(48px,6.3vw,82px)/1 var(--serif);letter-spacing:-.018em;margin:22px 0 22px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#c4cee6;max-width:33em;margin:0 0 26px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+.ticks li{display:flex;gap:13px;align-items:flex-start;color:#e8edf9;font-size:16.5px;line-height:1.5}
+.ticks .ic{width:22px;height:22px;margin-top:1px;color:var(--navy);background:var(--gold);border-radius:50%;padding:4px;stroke-width:2.6}
+
+/* hero flashcard */
+.deck3{position:relative;height:186px;max-width:440px;margin-top:40px;perspective:1400px}
+.deck3 .g{position:absolute;inset:0;border-radius:18px}
+.deck3 .g1{background:#e9edfa;transform:translate(10px,10px) rotate(1.6deg);opacity:.85}
+.deck3 .g2{background:#cfd7f1;transform:translate(20px,19px) rotate(3.2deg);opacity:.55}
+.deck3 .flip{position:absolute;inset:0;transform-style:preserve-3d;animation:flip 8s ease-in-out infinite}
+.deck3 .face{position:absolute;inset:0;border-radius:18px;background:#fff;color:var(--ink);padding:20px 24px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -22px rgba(0,0,0,.6)}
+.deck3 .face.back{transform:rotateY(180deg);background:linear-gradient(180deg,#fff,#eff1ff)}
+.deck3 .row1{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.deck3 .tagc{padding:4px 10px;border-radius:999px;background:#eceeff;color:var(--indigo-d);letter-spacing:.02em;text-transform:none;font-size:12.5px}
+.deck3 .pr{font:600 25px/1.2 var(--sans);letter-spacing:-.02em}
+.deck3 .an{font:600 27px/1.15 var(--sans);letter-spacing:-.02em;color:var(--indigo-d)}
+.deck3 .hint{font-size:13.5px;color:var(--mute)}
+.deck3 .pills{display:flex;gap:8px}
+.deck3 .pill{padding:7px 14px;border-radius:10px;font:600 13.5px var(--sans);background:#f1f3f9;color:var(--ink2)}
+.deck3 .pill.k{background:var(--indigo);color:#fff}
+@keyframes flip{0%,36%{transform:rotateY(0)}44%,86%{transform:rotateY(180deg)}94%,100%{transform:rotateY(360deg)}}
+
+/* auth card */
+.auth{background:#fff;color:var(--ink);border-radius:24px;padding:26px 28px 22px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 44px 90px -26px rgba(0,0,0,.65)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#eef0f7;margin-bottom:22px}
+.tabs button{border:0;background:transparent;padding:10px;border-radius:9px;font:600 14.5px var(--sans);color:var(--ink2);cursor:pointer;transition:background .15s,color .15s}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(10,21,48,.16)}
+.auth h2{font:400 36px/1.05 var(--serif);margin:0 0 6px;letter-spacing:-.01em;color:var(--navy)}
+.auth .sub{margin:0 0 18px;color:var(--ink2);font-size:15px}
+.gbtn{width:100%;display:flex;gap:10px;align-items:center;justify-content:center;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:13px;font:600 15.5px var(--sans);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gbtn:hover{border-color:#c0c7dd;box-shadow:0 3px 10px rgba(10,21,48,.08)}
+.gbtn[disabled]{opacity:.6;cursor:not-allowed}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0 2px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth label{display:block;font:600 13.5px var(--sans);margin:14px 0 6px;color:var(--ink)}
+.auth input{width:100%;font:16px var(--sans);padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.auth input::placeholder{color:#9aa3b8}
+.auth input:focus{outline:0;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(66,85,255,.16)}
+.pw{position:relative}.pw input{padding-right:72px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--indigo-d);font:600 13px var(--sans);padding:8px;cursor:pointer;border-radius:8px}
+.meter{height:5px;border-radius:5px;background:#e9ecf5;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+.msg{font-size:14px;margin:12px 0 0;border-radius:10px}
+.msg.err{color:#a4161a;background:#fdecec;padding:10px 12px}
+.msg.ok{color:#0b6b43;background:#e5f6ee;padding:10px 12px}
+.auth .btn.full{margin-top:16px;padding:16px}
+.fine{font-size:12.5px;color:var(--mute);margin:12px 0 0;line-height:1.5;text-align:center}
+.switch{text-align:center;font-size:14.5px;color:var(--ink2);margin:14px 0 0}
+.auth .priv{display:flex;gap:8px;align-items:center;justify-content:center;margin:16px -4px 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.auth .priv .ic{color:var(--ok);width:16px;height:16px}
+.verify{text-align:center}
+.verify .big{width:68px;height:68px;border-radius:50%;background:#eceeff;color:var(--indigo);display:grid;place-items:center;margin:6px auto 14px;font-size:30px}
+.verify .em{word-break:break-all}
+.verify .acts{display:grid;gap:10px;margin-top:18px}
+.verify .btn.line{margin-top:0}
+.verify .tiny{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* stats */
+.stats{position:relative;z-index:2;margin-top:-62px}
+.stats .box{background:#fff;border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0;border:1px solid var(--line)}
+.stat{padding:22px 20px;text-align:center;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line)}
+.stat b{display:block;font:400 clamp(38px,4.4vw,54px)/1 var(--serif);color:var(--navy);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat>span{display:block;margin-top:8px;color:var(--ink2);font-size:14.5px;line-height:1.4}
+
+/* sections */
+.sec{padding:104px 0}
+.sec.white{background:#fff;border-block:1px solid var(--line)}
+.kick{font:700 12.5px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--indigo-d);margin-bottom:14px}
+.h{text-wrap:balance;font:400 clamp(36px,4.6vw,58px)/1.04 var(--serif);letter-spacing:-.015em;margin:0 0 18px;color:var(--navy)}
+.subh{color:var(--ink2);font-size:18.5px;line-height:1.6;max-width:36em;margin:0}
+.center{text-align:center}.center .subh{margin-inline:auto}
+
+/* demo */
+.demo-g{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:64px;align-items:center}
+.loop{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:20px;counter-reset:l}
+.loop li{display:flex;gap:16px}
+.loop li::before{counter-increment:l;content:counter(l);flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 14.5px var(--sans);margin-top:2px}
+.loop b{display:block;font-size:17px;margin-bottom:2px}
+.loop span{color:var(--ink2);font-size:15.5px}
+.demo{background:#fff;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);padding:28px;position:relative;min-height:456px;display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.dots{display:flex;gap:6px}.dots i{width:30px;height:6px;border-radius:6px;background:#e4e8f3;transition:background .2s}
+.dots i.on{background:#aab4ff}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;background:#eceeff;color:var(--indigo-d);font:700 12.5px var(--sans)}
+.dq{font:600 clamp(23px,2.7vw,30px)/1.22 var(--sans);letter-spacing:-.02em;margin:20px 0 22px;color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;font:500 17px var(--sans);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.opt:hover:not([disabled]){border-color:#aab4ff;background:#f7f8ff}
+.opt .n{flex:none;width:28px;height:28px;border-radius:50%;background:#eef0f7;display:grid;place-items:center;font:700 13px var(--sans);color:var(--ink2);transition:background .15s,color .15s}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:#e8f7f0}.opt.ok .n{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:#fdecec}.opt.no .n{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;font-size:15.5px;line-height:1.55}
+.fb.ok{background:#e8f7f0;color:#0b4f35}.fb.no{background:#fdecec;color:#6f1417}
+.fb b{display:block;font-size:17px;margin-bottom:3px}
+.fb .later{display:block;margin-top:8px;font-size:14px;opacity:.85}
+.fb .go{margin-top:14px}
+.dres{text-align:center;margin:auto 0;padding:10px 0}
+.dres .score{font:400 80px/1 var(--serif);color:var(--navy)}
+.dres h3{font:700 22px var(--sans);margin:8px 0 8px;letter-spacing:-.01em}
+.dres p{color:var(--ink2);margin:0 auto 22px;max-width:28em}
+.dres .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* why */
+.why-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.curve{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 26px 20px;box-shadow:var(--shadow)}
+.curve svg{width:100%;height:auto;display:block;overflow:visible}
+.curve .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.js .curve .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.js .curve.in .draw{animation:draw 2.4s cubic-bezier(.3,.6,.2,1) forwards}
+.js .curve.in .draw.d2{animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.js .curve .rv-dot{opacity:0;transition:opacity .4s}
+.js .curve.in .rv-dot{opacity:1;transition-delay:1.6s}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:10px 0 0}
+.legend i{display:inline-block;width:24px;height:4px;border-radius:4px;vertical-align:middle;margin-right:8px}
+.curve .cv-m,.legend .lg-m{display:none}
+.legend .gd{width:14px;height:14px;border-radius:50%;background:#f2b632;vertical-align:-2px;margin:0 13px 0 5px}
+@media (max-width:560px){.curve .cv-d{display:none}.curve svg.cv-m{display:block}.legend .lg-m{display:inline}}
+.cnote{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+.points{display:grid;gap:26px;margin-top:34px}
+.pt{display:flex;gap:16px}
+.pt .ico{flex:none;width:46px;height:46px;border-radius:13px;background:#eceeff;color:var(--indigo-d);display:grid;place-items:center;font-size:22px}
+.pt h3{margin:0 0 4px;font:700 18.5px var(--sans);letter-spacing:-.01em}
+.pt p{margin:0;color:var(--ink2);font-size:16px}
+
+/* tour */
+.tourhead{margin-bottom:24px}
+.row{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:72px;align-items:center;padding:60px 0}
+.row.rev{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.row.rev .txt{order:2}
+.row + .row{border-top:1px solid var(--line)}
+.row h3{text-wrap:balance;font:400 clamp(32px,3.6vw,44px)/1.06 var(--serif);margin:0 0 16px;letter-spacing:-.012em;color:var(--navy)}
+.row p{color:var(--ink2);font-size:17.5px;margin:0 0 20px}
+.row ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.row li{display:flex;gap:12px;color:var(--ink);font-size:16px;line-height:1.5}
+.row li .ic{width:20px;height:20px;color:var(--ok);margin-top:2px;stroke-width:2.6}
+.shot{margin:0;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 4px rgba(10,21,48,.04),0 40px 70px -36px rgba(10,21,48,.4);overflow:hidden}
+.shot .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#f1f3f9;border-bottom:1px solid var(--line)}
+.shot .bar i{width:11px;height:11px;border-radius:50%;background:#d3d8e6}
+.shot .bar span{margin-left:auto;font-size:12px;color:var(--mute)}
+.shot img{width:100%;height:auto;background:#f6f7fb}
+.stage{position:relative;display:grid;place-items:center;padding:12px 0}
+.stage::before{content:"";position:absolute;width:min(420px,100%);height:420px;border-radius:50%;background:radial-gradient(circle,rgba(66,85,255,.22),rgba(66,85,255,0) 68%);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.phone{position:relative;width:min(292px,76vw);border-radius:46px;padding:11px;background:linear-gradient(160deg,#1c2542,#0a1226);box-shadow:0 50px 90px -34px rgba(10,21,48,.7),inset 0 0 0 2px #2b3558}
+.phone img{border-radius:36px;width:100%;background:#f6f7fb}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.fcard{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px}
+.fcard .ico{width:46px;height:46px;border-radius:13px;background:#fff;color:var(--indigo-d);display:grid;place-items:center;font-size:22px;box-shadow:0 1px 3px rgba(10,21,48,.1)}
+.fcard h3{font:700 17.5px var(--sans);margin:16px 0 6px;letter-spacing:-.01em}
+.fcard p{margin:0;color:var(--ink2);font-size:15.5px}
+.minihead{text-wrap:balance;font:400 clamp(28px,3vw,36px)/1.1 var(--serif);color:var(--navy);margin:72px 0 0;text-align:center}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.tcard{border-radius:26px;padding:38px;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.tcard::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 65%);z-index:-1}
+.tcard.lr{background:linear-gradient(150deg,#1d3d78,#0f2350)}
+.tcard.rc{background:linear-gradient(150deg,#4a5cff,#2c3bd0)}
+.tcard .tt{display:flex;align-items:center;gap:12px;font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.tcard .tt .ic{width:22px;height:22px}
+.tcard h3{font:400 clamp(34px,3.6vw,44px)/1.05 var(--serif);margin:14px 0 6px}
+.tcard .meta{color:rgba(255,255,255,.78);font-size:16px;margin:0 0 20px}
+.tcard .meta b{color:#fff;font-weight:700}
+.tcard ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.tcard li{display:flex;gap:12px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.92)}
+.tcard li .ic{width:20px;height:20px;margin-top:2px;color:var(--gold);stroke-width:2.6}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font:700 15.5px var(--sans);margin-bottom:18px}
+.step b{display:block;font-size:17.5px;margin-bottom:6px;letter-spacing:-.01em}
+.step span{color:var(--ink2);font-size:15.5px}
+.steps .step:not(:last-child)::after{content:"";position:absolute;top:46px;left:calc(24px + 38px + 12px);right:-20px;height:2px;background:repeating-linear-gradient(90deg,#cdd3e6 0 6px,transparent 6px 12px)}
+
+/* faq */
+.faq-g{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:72px;align-items:start}
+.faq-side{position:sticky;top:104px}
+.helpcard{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start}
+.helpcard .ico{flex:none;width:44px;height:44px;border-radius:12px;background:#eceeff;color:var(--indigo-d);display:grid;place-items:center;font-size:21px}
+.helpcard b{display:block;margin-bottom:2px}
+.helpcard p{margin:0;color:var(--ink2);font-size:15px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font:600 18px/1.35 var(--sans);position:relative;color:var(--ink);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faq summary:hover{color:var(--indigo-d)}
+.faq details p{margin:0 0 22px;color:var(--ink2);font-size:16.5px;max-width:44em}
+
+/* final cta */
+.cta{background:radial-gradient(760px 380px at 82% -10%,rgba(66,85,255,.5),transparent 66%),radial-gradient(600px 360px at 8% 120%,rgba(242,182,50,.14),transparent 62%),linear-gradient(180deg,#0f2250,#091330);color:#fff;text-align:center;padding:104px 0}
+.cta h2{text-wrap:balance;font:400 clamp(40px,5.4vw,68px)/1.03 var(--serif);letter-spacing:-.015em;margin:0 0 16px}
+.cta h2 em{font-style:italic;color:var(--gold)}
+.cta p{text-wrap:balance;color:#c4cee6;font-size:19px;margin:0 auto 30px;max-width:30em}
+.cta .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
+footer{background:#070f24;color:#93a3c8;padding:40px 0 48px;font-size:14px}
+footer .fi{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+footer .brand{font-size:17px}
+footer .fl{display:flex;gap:22px;flex-wrap:wrap}
+footer a{color:#c4cee6;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer .legal{margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.6;max-width:62em}
+
+/* sticky mobile cta */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:rgba(10,21,48,.95);color:#fff;box-shadow:0 14px 36px rgba(0,0,0,.4);transform:translateY(150%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s;font-weight:600;font-size:15px}
+.sticky.on{transform:none;visibility:visible;transition:transform .3s ease}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1040px){
+ .hero-g{gap:40px}.row,.row.rev{gap:44px}.demo-g,.why-g{gap:44px}.faq-g{gap:48px}
+ .steps{grid-template-columns:repeat(2,1fr)}.steps .step::after{display:none!important}
+ .fgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+ .wrap{padding:0 20px}
+ .brand,.nav a,.nav .btn{white-space:nowrap}
+ .nav a.l{display:none}.nav a.l.keep{display:inline-block}
+ .hero{padding:96px 0 108px}
+ .hero-copy{display:contents}
+ .hero-g{display:flex;flex-direction:column;gap:30px}
+ .hero-top{order:1}.auth{order:2}.hero-low{order:3}
+ .deck3{display:none}
+ .stats{margin-top:-52px}.stats .box{grid-template-columns:repeat(2,1fr);padding:4px 0}
+ .stat:nth-child(3)::before{display:none}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+ .sec{padding:72px 0}
+ .demo-g,.why-g,.faq-g,.row,.row.rev,.tracks{grid-template-columns:1fr}
+ .row,.row.rev{padding:44px 0;gap:30px}.row.rev .txt{order:0}
+ .faq-side{position:static}
+ .why-g .curve{order:2}.why-g .why-t{order:1}
+ .sticky{display:flex}
+ .cta{padding:80px 0 120px}
+ footer{padding-bottom:100px}
+}
+@media (max-width:480px){
+ .nav a.l.keep{display:none}
+}
+@media (max-width:700px){
+ .shot .bar{padding:9px 14px}.shot .bar i{display:none}.shot .bar span{margin-left:0}
+}
+@media (max-width:560px){
+ .auth{padding:22px 20px 20px;border-radius:20px}
+ .auth h2{font-size:32px}
+ .steps,.fgrid{grid-template-columns:1fr}
+ .tcard{padding:28px 24px}
+ .demo{padding:20px 18px;min-height:0}
+ .opt{font-size:16px;padding:13px 14px}
+ .stat{padding:18px 10px}
+ .minihead{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
+ .js .curve .draw{stroke-dashoffset:0}.js .curve .rv-dot{opacity:1}
+}
+
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:820px;margin:44px auto 0}
+.plan{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.plan.pro{border-color:var(--navy);box-shadow:0 18px 50px rgba(15,35,80,.14)}
+.plan h3{margin:0;font:400 26px/1.1 var(--serif);color:var(--navy)}
+.plan .price b{font:700 44px/1 var(--sans);color:var(--ink)}.plan .price span{color:var(--ink2);font-size:16px}
+.plan .alt{margin:0;color:var(--ink2);font-size:15px}.plan .alt span{font-size:13.5px}
+.plan ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:10px;flex:1;color:var(--ink2);font-size:15.5px}
+.plan li{padding-left:24px;position:relative}.plan li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:2.5px solid #1a7f4b;border-bottom:2.5px solid #1a7f4b;transform:rotate(-45deg)}
+.plan .badge{position:absolute;top:-13px;left:28px;background:var(--navy);color:#fff;font:700 12.5px/1 var(--sans);padding:7px 12px;border-radius:99px}
+.xs-note{text-align:center;color:var(--ink2);font-size:14px;margin:22px auto 0;max-width:46em}
+@media(max-width:720px){.plans{grid-template-columns:1fr}}
+
+section[id]{scroll-margin-top:72px}
+</style>
+<script>(function(){if(!("serviceWorker" in navigator)||(location.protocol!=="https:"&&location.hostname!=="localhost"))return;var done=0;function reg(){if(done)return;done=1;navigator.serviceWorker.register("sw.js").catch(function(){});}if(document.readyState==="complete")reg();else{addEventListener("load",reg);setTimeout(reg,4000);}})();</script>
+</head>
+<body>
+<a class="skip" href="#auth">Skip to sign up</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l4 4-4 4"/><path d="M3 11.5v-1.5a3.5 3.5 0 013.5-3.5H21"/><path d="M7 21.5l-4-4 4-4"/><path d="M21 12.5v1.5a3.5 3.5 0 01-3.5 3.5H3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.5 8.7a2.1 2.1 0 000-3l-1.2-1.2a2.1 2.1 0 00-3 0L4 15.8z"/><path d="M13.5 6l4.5 4.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 1112 0v5.5l1.6 2H4.4z"/><path d="M10 21a2 2 0 004 0"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5.5a4 4 0 01-8 0z"/><path d="M8 6H4.8a3 3 0 003.6 4M16 6h3.2a3 3 0 01-3.6 4M12 13.5V17M8.5 20.5h7M10 17h4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7.2l8.2 6 8.2-6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 4.8-9 4.8-9-4.8z"/><path d="M3 12.8l9 4.8 9-4.8"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 016.5 3.5H19v16H6.5a2 2 0 00-2 2z"/><path d="M4.5 21.5v-16M8.5 8h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v6c0 4.3-3 7.7-7.5 9.2-4.5-1.5-7.5-4.9-7.5-9.2v-6z"/><path d="M8.8 12l2.3 2.3 4.2-4.4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 014 13.5z"/><path d="M9.7 8.6a2.4 2.4 0 114 1.8c-.8.6-1.7 1-1.7 2M12 14.2v.1"/></symbol>
+</defs></svg>
+
+<header class="top" id="top"><div class="wrap in">
+  <a class="brand" href="#"><span class="logo">L</span>LSAT Recall</a>
+  <nav class="nav" aria-label="Main"><a class="l" href="#demo">Try a card</a><a class="l" href="#features">Features</a><a class="l" href="#faq">FAQ</a><a class="l keep" href="#auth" data-go="signin">Sign in</a><a class="btn sm" href="#auth" data-go="signup">Create account</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hero-g">
+    <div class="hero-copy">
+      <div class="hero-top">
+        <span class="eyebrow"><span class="logo">L</span>LSAT Recall &middot; by Valedictorian Prep</span>
+        <h1>Stop re-reading. <em>Start remembering</em> the LSAT.</h1>
+        <p class="lead">Flashcards and quizzes for Logical Reasoning and Reading Comprehension. LSAT Recall brings each card back right before you'd forget it, and a 12-week plan tells you what to study next.</p>
+      </div>
+      <div class="hero-low">
+        <ul class="ticks">
+          <li><svg class="ic"><use href="#i-check"/></svg>3,300+ cards across 250+ decks, from conditional logic to passage structure</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Questions adapt to what you know, so your time goes to what you don't</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Your tutor can see your progress and help you fix weak spots</li>
+        </ul>
+        <div class="deck3" aria-hidden="true">
+          <div class="g g2"></div><div class="g g1"></div>
+          <div class="flip">
+            <div class="face front"><div class="row1"><span class="tagc">Conditional logic</span><span>Due today</span></div><div class="pr">Contrapositive of A &rarr; B</div><div class="hint">Answer from memory&hellip;</div></div>
+            <div class="face back"><div class="row1"><span class="tagc">Conditional logic</span><span>Answer</span></div><div class="an">not B &rarr; not A</div><div class="pills"><span class="pill k">Knew it</span><span class="pill">Guessed</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth" id="auth">
+      <div id="p-form">
+        <div class="tabs" role="tablist"><button id="t-up" role="tab" aria-selected="true" type="button">Create account</button><button id="t-in" role="tab" aria-selected="false" type="button">Sign in</button></div>
+        <div id="h-up"><h2>Create your account</h2><p class="sub">Takes about a minute.</p></div>
+        <div id="h-in" class="hidden"><h2>Welcome back</h2><p class="sub">Pick up where you left off.</p></div>
+        <button class="gbtn" id="b-g" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+        <div class="or"><span id="or-t">or sign up with email</span></div>
+
+        <form id="f-up" novalidate>
+          <label for="up-name">Full name</label><input id="up-name" autocomplete="name" placeholder="Your name" required>
+          <label for="up-email">Email</label><input id="up-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
+          <label for="up-pw">Password</label><div class="pw"><input id="up-pw" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" data-show="up-pw" aria-label="Show password">Show</button></div>
+          <div class="meter"><i id="meter"></i></div><div class="hint" id="meter-t">Use 8+ characters, mixing letters and numbers.</div>
+          <div class="msg" id="m-up" role="alert"></div>
+          <button class="btn full" id="b-up" type="submit">Create account</button>
+          <p class="fine">We'll email you a link to confirm your address. Check spam if it doesn't arrive within a minute.</p>
+          <p class="switch">Already have an account? <button type="button" class="linkbtn" data-tab="in">Sign in</button></p>
+        </form>
+
+        <form id="f-in" class="hidden" novalidate>
+          <label for="in-email">Email</label><input id="in-email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
+          <label for="in-pw">Password</label><div class="pw"><input id="in-pw" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" data-show="in-pw" aria-label="Show password">Show</button></div>
+          <div style="text-align:right;margin-top:10px"><button type="button" class="linkbtn" id="to-reset" style="font-size:14px">Forgot password?</button></div>
+          <div class="msg" id="m-in" role="alert"></div>
+          <button class="btn full" id="b-in" type="submit">Sign in</button>
+          <p class="switch">New here? <button type="button" class="linkbtn" data-tab="up">Create an account</button></p>
+        </form>
+        <div class="priv"><svg class="ic"><use href="#i-shield"/></svg>Your tutor at Valedictorian Prep can see your progress.</div>
+      </div>
+
+      <form id="p-reset" class="hidden" novalidate>
+        <h2>Reset your password</h2><p class="sub">Enter your email and we'll send a reset link.</p>
+        <label for="rs-email">Email</label><input id="rs-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        <div class="msg" id="m-rs" role="alert"></div>
+        <button class="btn full" id="b-rs" type="submit">Send reset link</button>
+        <p class="switch"><button type="button" class="linkbtn" id="rs-back">Back to sign in</button></p>
+      </form>
+
+      <div id="p-verify" class="verify hidden">
+        <div class="big"><svg class="ic"><use href="#i-mail"/></svg></div>
+        <h2>Check your inbox</h2>
+        <p class="sub">We sent a confirmation link to <b class="em" id="v-email"></b>. Open it, then come back. This page continues on its own.</p>
+        <div class="msg" id="m-v" role="alert"></div>
+        <div class="acts">
+          <a class="btn full hidden" id="v-mail" href="#" target="_blank" rel="noopener">Open your inbox</a>
+          <button class="btn dark full" id="b-vdone" type="button">I've confirmed my email</button>
+          <button class="btn line full" id="b-vresend" type="button">Resend email</button>
+        </div>
+        <p class="tiny">Can't find it? Check spam or promotions. Still nothing? Write to <a href="mailto:lsat@valedictorianprep.com">lsat@valedictorianprep.com</a>.</p>
+        <p class="switch"><button type="button" class="linkbtn" id="v-out">Use a different email</button></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="stats"><div class="wrap"><div class="box rv">
+  <div class="stat"><b><span class="cnt" data-to="3300">3,300</span>+</b><span>cards and questions</span></div>
+  <div class="stat"><b><span class="cnt" data-to="250">250</span>+</b><span>decks, organized by topic</span></div>
+  <div class="stat"><b><span class="cnt" data-to="2">2</span></b><span>tracks: Logical Reasoning and Reading Comp</span></div>
+  <div class="stat"><b><span class="cnt" data-to="12">12</span></b><span>week plan, or a 2-week cram</span></div>
+</div></div></div>
+
+<section class="sec" id="demo"><div class="wrap"><div class="demo-g">
+  <div class="rv">
+    <div class="kick">Try it</div>
+    <h2 class="h">Answer three real cards</h2>
+    <p class="subh">This is the whole loop: see a prompt, answer from memory, get the explanation right away. Inside the app, cards you miss come back sooner and cards you nail come back later.</p>
+    <ol class="loop">
+      <li><div><b>Answer from memory</b><span>No peeking at notes. Pulling the answer out is what builds recall.</span></div></li>
+      <li><div><b>Get instant feedback</b><span>See why an answer is right, not just that it is.</span></div></li>
+      <li><div><b>Say how it felt</b><span>Knew it or guessed? Your honest answer sets the schedule.</span></div></li>
+    </ol>
+  </div>
+  <div class="demo rv" id="demo-card" aria-live="polite"><noscript><p>Turn on JavaScript to try a sample card.</p></noscript></div>
+</div></div></section>
+
+<section class="sec white" id="why"><div class="wrap"><div class="why-g">
+  <div class="curve rv" id="curve">
+    <svg class="cv-d" viewBox="0 0 560 330" role="img" aria-labelledby="cv-t cv-d">
+      <title id="cv-t">Forgetting curve with and without spaced reviews</title>
+      <desc id="cv-d">Without review, memory of a new fact drops quickly over two weeks. With reviews on days 1, 3 and 7, memory is topped back up each time and decays more slowly after each review.</desc>
+      <g stroke="#e8ebf4" stroke-width="1"><path d="M58 28H540M58 106H540M58 184H540"/></g>
+      <path d="M58 262H540" stroke="#cdd3e6" stroke-width="1.5"/>
+      <g font-size="14" fill="#6b7488" font-family="Inter,system-ui,sans-serif"><text x="52" y="32" text-anchor="end">Strong</text><text x="52" y="266" text-anchor="end">Gone</text>
+        <text x="58" y="284" text-anchor="middle">Day 0</text><text x="299" y="284" text-anchor="middle">Day 7</text><text x="540" y="284" text-anchor="middle">Day 14</text></g>
+      <path class="ln draw" pathLength="1" d="M58.0 28.0 L66.6 49.4 L75.2 68.4 L83.8 85.5 L92.4 100.7 L101.0 114.2 L109.6 126.3 L118.2 137.1 L126.9 146.8 L135.5 155.4 L144.1 163.1 L152.7 169.9 L161.3 176.0 L169.9 181.5 L178.5 186.4 L187.1 190.7 L195.7 194.6 L204.3 198.1 L212.9 201.2 L221.5 203.9 L230.1 206.4 L238.8 208.6 L247.4 210.6 L256.0 212.3 L264.6 213.9 L273.2 215.3 L281.8 216.5 L290.4 217.7 L299.0 218.6 L307.6 219.5 L316.2 220.3 L324.8 221.0 L333.4 221.7 L342.0 222.2 L350.6 222.7 L359.2 223.2 L367.9 223.6 L376.5 223.9 L385.1 224.2 L393.7 224.5 L402.3 224.8 L410.9 225.0 L419.5 225.2 L428.1 225.4 L436.7 225.6 L445.3 225.7 L453.9 225.8 L462.5 225.9 L471.1 226.0 L479.8 226.1 L488.4 226.2 L497.0 226.3 L505.6 226.4 L514.2 226.4 L522.8 226.5 L531.4 226.5 L540.0 226.6" stroke="#9aa3b8" stroke-width="3"/>
+      <path class="ln draw d2" pathLength="1" d="M58.0 28.0 L66.6 49.4 L75.2 68.4 L83.8 85.5 L92.4 100.7 L92.4 28.0 L101.0 38.6 L109.6 48.6 L118.2 58.0 L126.9 66.8 L135.5 75.1 L144.1 82.9 L152.7 90.2 L161.3 97.1 L161.3 28.0 L169.9 32.7 L178.5 37.2 L187.1 41.6 L195.7 45.9 L204.3 50.0 L212.9 54.0 L221.5 57.9 L230.1 61.6 L238.8 65.3 L247.4 68.8 L256.0 72.2 L264.6 75.6 L273.2 78.8 L281.8 81.9 L290.4 84.9 L299.0 87.8 L299.0 28.0 L307.6 30.0 L316.2 32.0 L324.8 33.9 L333.4 35.8 L342.0 37.7 L350.6 39.5 L359.2 41.3 L367.9 43.1 L376.5 44.9 L385.1 46.6 L393.7 48.3 L402.3 50.0 L410.9 51.7 L419.5 53.3 L428.1 54.9 L436.7 56.5 L445.3 58.0 L453.9 59.6 L462.5 61.1 L471.1 62.5 L479.8 64.0 L488.4 65.4 L497.0 66.9 L505.6 68.2 L514.2 69.6 L522.8 71.0 L531.4 72.3 L540.0 73.6" stroke="#4255ff" stroke-width="3.5"/>
+      <g class="rv-dot" font-family="Inter,system-ui,sans-serif"><circle cx="92.4" cy="28.0" r="6.5" fill="#f2b632" stroke="#fff" stroke-width="2.5"/><text x="92.4" y="13.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4a5468">Review 1</text><circle cx="161.3" cy="28.0" r="6.5" fill="#f2b632" stroke="#fff" stroke-width="2.5"/><text x="161.3" y="13.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4a5468">Review 2</text><circle cx="299.0" cy="28.0" r="6.5" fill="#f2b632" stroke="#fff" stroke-width="2.5"/><text x="299.0" y="13.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4a5468">Review 3</text><text x="536" y="97.6" text-anchor="end" font-size="14" font-weight="600" fill="#3345e0">Still remembered</text><text x="536" y="214.9" text-anchor="end" font-size="14" font-weight="600" fill="#6b7488">Mostly forgotten</text></g>
+    </svg>
+    <svg class="cv-m" viewBox="0 0 340 300" aria-hidden="true" focusable="false">
+      <g stroke="#e8ebf4" stroke-width="1"><path d="M52 38H306M52 112H306M52 186H306"/></g>
+      <path d="M52 236H306" stroke="#cdd3e6" stroke-width="1.5"/>
+      <g font-size="13" fill="#6b7488" font-family="Inter,system-ui,sans-serif"><text x="46" y="43" text-anchor="end">Strong</text><text x="46" y="241" text-anchor="end">Gone</text>
+        <text x="52" y="260" text-anchor="middle">Day 0</text><text x="179" y="260" text-anchor="middle">Day 7</text><text x="306" y="260" text-anchor="middle">Day 14</text></g>
+      <path class="ln draw" pathLength="1" d="M52.0 38.0 L56.5 56.1 L61.1 72.2 L65.6 86.6 L70.1 99.5 L74.7 110.9 L79.2 121.2 L83.8 130.3 L88.3 138.5 L92.8 145.8 L97.4 152.3 L101.9 158.1 L106.4 163.3 L111.0 167.9 L115.5 172.0 L120.0 175.7 L124.6 179.0 L129.1 181.9 L133.6 184.5 L138.2 186.9 L142.7 189.0 L147.2 190.8 L151.8 192.5 L156.3 194.0 L160.9 195.3 L165.4 196.5 L169.9 197.5 L174.5 198.5 L179.0 199.3 L183.5 200.1 L188.1 200.7 L192.6 201.3 L197.1 201.9 L201.7 202.3 L206.2 202.8 L210.8 203.1 L215.3 203.5 L219.8 203.8 L224.4 204.1 L228.9 204.3 L233.4 204.5 L238.0 204.7 L242.5 204.9 L247.0 205.0 L251.6 205.2 L256.1 205.3 L260.6 205.4 L265.2 205.5 L269.7 205.6 L274.2 205.7 L278.8 205.7 L283.3 205.8 L287.9 205.8 L292.4 205.9 L296.9 205.9 L301.5 206.0 L306.0 206.0" stroke="#9aa3b8" stroke-width="3"/>
+      <path class="ln draw d2" pathLength="1" d="M52.0 38.0 L56.5 56.1 L61.1 72.2 L65.6 86.6 L70.1 99.5 L70.1 38.0 L74.7 47.0 L79.2 55.4 L83.8 63.4 L88.3 70.8 L92.8 77.9 L97.4 84.4 L101.9 90.6 L106.4 96.4 L106.4 38.0 L111.0 42.0 L115.5 45.8 L120.0 49.5 L124.6 53.1 L129.1 56.6 L133.6 60.0 L138.2 63.3 L142.7 66.5 L147.2 69.6 L151.8 72.5 L156.3 75.4 L160.9 78.2 L165.4 81.0 L169.9 83.6 L174.5 86.2 L179.0 88.6 L179.0 38.0 L183.5 39.7 L188.1 41.4 L192.6 43.0 L197.1 44.6 L201.7 46.2 L206.2 47.7 L210.8 49.3 L215.3 50.8 L219.8 52.3 L224.4 53.8 L228.9 55.2 L233.4 56.6 L238.0 58.0 L242.5 59.4 L247.0 60.8 L251.6 62.1 L256.1 63.4 L260.6 64.7 L265.2 66.0 L269.7 67.2 L274.2 68.5 L278.8 69.7 L283.3 70.9 L287.9 72.1 L292.4 73.2 L296.9 74.4 L301.5 75.5 L306.0 76.6" stroke="#4255ff" stroke-width="3.5"/>
+      <g class="rv-dot" font-family="Inter,system-ui,sans-serif"><circle cx="70.1" cy="38.0" r="10" fill="#f2b632" stroke="#fff" stroke-width="2.5"/><text x="70.1" y="42.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2100">1</text><circle cx="106.4" cy="38.0" r="10" fill="#f2b632" stroke="#fff" stroke-width="2.5"/><text x="106.4" y="42.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2100">2</text><circle cx="179.0" cy="38.0" r="10" fill="#f2b632" stroke="#fff" stroke-width="2.5"/><text x="179.0" y="42.6" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2100">3</text><text x="302" y="102.6" text-anchor="end" font-size="13.5" font-weight="600" fill="#3345e0">Still remembered</text><text x="302" y="194.3" text-anchor="end" font-size="13.5" font-weight="600" fill="#6b7488">Mostly forgotten</text></g>
+    </svg>
+    <div class="legend"><span><i style="background:#9aa3b8"></i>Read it once, never review</span><span><i style="background:#4255ff"></i>Reviewed on a schedule</span><span class="lg-m"><i class="gd"></i>A review, on days 1, 3 and 7</span></div>
+    <p class="cnote">Illustrative model of the forgetting curve, not your data.</p>
+  </div>
+  <div class="why-t rv">
+    <div class="kick">Why it works</div>
+    <h2 class="h">Spaced reviews beat one more read-through</h2>
+    <p class="subh">Memory fades on a predictable curve. Reviewing a card right before it fades flattens the curve, so each review lasts longer than the last.</p>
+    <div class="points">
+      <div class="pt"><div class="ico"><svg class="ic"><use href="#i-repeat"/></svg></div><div><h3>Recall, don't re-read</h3><p>Every card asks a question. Answering from memory builds recall more than reading the answer again does.</p></div></div>
+      <div class="pt"><div class="ico"><svg class="ic"><use href="#i-clock"/></svg></div><div><h3>Reviews arrive on time</h3><p>Know a card well and it waits longer. Miss it and it comes back sooner. You never schedule anything.</p></div></div>
+      <div class="pt"><div class="ico"><svg class="ic"><use href="#i-alert"/></svg></div><div><h3>Stubborn cards get flagged</h3><p>Miss a card four times and it's pulled out for focused practice, with a nudge to change how you learn it.</p></div></div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="sec" id="features"><div class="wrap">
+  <div class="tourhead center rv"><div class="kick">Inside the app</div><h2 class="h">Everything you need to study, in one place</h2><p class="subh">Screenshots show a sample student, not real data.</p></div>
+
+  <div class="row">
+    <div class="txt rv"><div class="kick">Study</div><h3>Questions that adapt to how well you know each card</h3><p>New cards start as multiple choice or true/false. As you get a card right more often, it moves toward typing the answer yourself.</p>
+      <ul><li><svg class="ic"><use href="#i-check"/></svg>Say whether you knew it or guessed, and that sets when it returns</li><li><svg class="ic"><use href="#i-check"/></svg>Highlight, add notes and flag tricky cards as you go</li><li><svg class="ic"><use href="#i-check"/></svg>Re-drill only what you missed with Fix mistakes</li></ul></div>
+    <figure class="shot rv"><div class="bar"><i></i><i></i><i></i><span>Sample student</span></div><picture><source media="(max-width:700px)" srcset="shot-study-m.webp" width="740" height="1903"><img src="shot-study.webp" width="1464" height="1320" loading="lazy" decoding="async" alt="A multiple choice question in LSAT Recall with the correct answer highlighted and a prompt asking whether you knew it or guessed"></picture></figure>
+  </div>
+
+  <div class="row rev">
+    <div class="txt rv"><div class="kick">Daily routine</div><h3>Open the app and know what to do next</h3><p>Your home screen shows what's due, how the next week looks and how consistently you've been studying.</p>
+      <ul><li><svg class="ic"><use href="#i-check"/></svg>Cards due today, with a daily goal and a streak</li><li><svg class="ic"><use href="#i-check"/></svg>A seven-day forecast so reviews never pile up</li><li><svg class="ic"><use href="#i-check"/></svg>A study calendar that shows your consistency</li></ul></div>
+    <figure class="shot rv"><div class="bar"><i></i><i></i><i></i><span>Sample student</span></div><picture><source media="(max-width:700px)" srcset="shot-home-m.webp" width="740" height="2277"><img src="shot-home.webp" width="1464" height="1901" loading="lazy" decoding="async" alt="The LSAT Recall home screen with cards due today, an 11 day streak, a seven day review forecast and a study calendar"></picture></figure>
+  </div>
+
+  <div class="row">
+    <div class="txt rv"><div class="kick">Plan</div><h3>A week-by-week plan that fits your test date</h3><p>Pick a pace from a two-week cram to a relaxed 16 weeks. Every week has one unit, the decks to study and official practice to do.</p>
+      <ul><li><svg class="ic"><use href="#i-check"/></svg>Separate plans for Logical Reasoning and Reading Comp</li><li><svg class="ic"><use href="#i-check"/></svg>Change your pace any time and the schedule updates</li><li><svg class="ic"><use href="#i-check"/></svg>A checkpoint at the end of each week</li></ul></div>
+    <figure class="shot rv"><div class="bar"><i></i><i></i><i></i><span>Sample student</span></div><picture><source media="(max-width:700px)" srcset="shot-plan-m.webp" width="740" height="2749"><img src="shot-plan.webp" width="1464" height="1727" loading="lazy" decoding="async" alt="The 12-week Logical Reasoning study plan with pace options and the schedule for every week"></picture></figure>
+  </div>
+
+  <div class="row rev">
+    <div class="txt rv"><div class="kick">On the go</div><h3>Study on your phone, pick up on your laptop</h3><p>Your progress, notes and flags follow your account, so ten minutes on the train counts just as much as an hour at your desk.</p>
+      <ul><li><svg class="ic"><use href="#i-check"/></svg>Works in any modern browser, nothing to download</li><li><svg class="ic"><use href="#i-check"/></svg>Add it to your home screen to open it like an app</li><li><svg class="ic"><use href="#i-check"/></svg>XP, levels and badges to keep a streak going</li></ul></div>
+    <div class="stage rv"><div class="phone"><img src="shot-phone.webp" width="600" height="1200" loading="lazy" decoding="async" alt="LSAT Recall on a phone showing a multiple choice question"></div></div>
+  </div>
+
+  <h3 class="minihead rv">And the details that keep you going</h3>
+  <div class="fgrid">
+    <div class="fcard rv"><div class="ico"><svg class="ic"><use href="#i-alert"/></svg></div><h3>Stubborn-card detector</h3><p>Cards you keep missing are grouped for focused practice, with ideas for learning them differently.</p></div>
+    <div class="fcard rv"><div class="ico"><svg class="ic"><use href="#i-target"/></svg></div><h3>Practice built from your weak spots</h3><p>Mixed sessions are picked from the topics and question types you miss most.</p></div>
+    <div class="fcard rv"><div class="ico"><svg class="ic"><use href="#i-edit"/></svg></div><h3>Your own cards</h3><p>Make your own decks for the rules you keep forgetting. They get the same quizzes and review reminders. You can also add notes and flags to any card.</p></div>
+    <div class="fcard rv"><div class="ico"><svg class="ic"><use href="#i-bell"/></svg></div><h3>Reminders</h3><p>In-app reminders for reviews that are due and for each week of your plan.</p></div>
+    <div class="fcard rv"><div class="ico"><svg class="ic"><use href="#i-trophy"/></svg></div><h3>XP and badges</h3><p>Earn XP, level up and unlock badges as your daily streak grows.</p></div>
+    <div class="fcard rv"><div class="ico"><svg class="ic"><use href="#i-eye"/></svg></div><h3>Tutor view</h3><p>Your tutor sees your answers and progress, so sessions can focus on what you actually miss.</p></div>
+  </div>
+</div></section>
+
+<section class="sec white" id="tracks"><div class="wrap">
+  <div class="center rv"><div class="kick">Two tracks</div><h2 class="h">Two tracks, kept separate</h2><p class="subh">Logical Reasoning and Reading Comprehension each get their own decks, plan, history and progress. Switch in one tap.</p></div>
+  <div class="tracks">
+    <div class="tcard lr rv"><div class="tt"><svg class="ic"><use href="#i-layers"/></svg>Track 1</div><h3>Logical Reasoning</h3><p class="meta"><b>192 decks</b> &middot; <b>2,800+ cards</b></p>
+      <ul><li><svg class="ic"><use href="#i-check"/></svg>Conditional logic: translate, contrapose and chain</li><li><svg class="ic"><use href="#i-check"/></svg>Every question type, each with its own decks</li><li><svg class="ic"><use href="#i-check"/></svg>Fallacies and flaw patterns to spot on sight</li></ul></div>
+    <div class="tcard rc rv"><div class="tt"><svg class="ic"><use href="#i-book"/></svg>Track 2</div><h3>Reading Comprehension</h3><p class="meta"><b>64 decks</b> &middot; <b>540+ cards</b></p>
+      <ul><li><svg class="ic"><use href="#i-check"/></svg>Main point, attitude, detail, inference, function and structure</li><li><svg class="ic"><use href="#i-check"/></svg>Comparative passage pairs</li><li><svg class="ic"><use href="#i-check"/></svg>LSAT vocabulary so you can read faster</li></ul></div>
+  </div>
+</div></section>
+
+
+<section class="sec" id="how"><div class="wrap">
+  <div class="center rv"><div class="kick">Getting started</div><h2 class="h">Start in four steps</h2><p class="subh">From sign-up to your first session in a few minutes.</p></div>
+  <div class="steps">
+    <div class="step rv"><b>Create your account</b><span>Use Google or your email.</span></div>
+    <div class="step rv"><b>Confirm your email</b><span>One click on the link we send. Google sign-in skips this.</span></div>
+    <div class="step rv"><b>Pick LR or RC</b><span>Start a study plan or open any deck.</span></div>
+    <div class="step rv"><b>Study a little each day</b><span>Your daily goal starts at 20 cards.</span></div>
+  </div>
+</div></section>
+
+<section class="sec white" id="faq"><div class="wrap"><div class="faq-g">
+  <div class="faq-side rv"><div class="kick">FAQ</div><h2 class="h">Questions, answered</h2><p class="subh">Everything people ask before they sign up.</p>
+    <div class="helpcard"><div class="ico"><svg class="ic"><use href="#i-help"/></svg></div><div><b>Still have a question?</b><p>Email <a href="mailto:lsat@valedictorianprep.com">lsat@valedictorianprep.com</a> and we'll get back to you.</p></div></div></div>
+  <div class="faq rv"><details><summary>What is LSAT Recall?</summary><p>A study app from Valedictorian Prep for the LSAT. It has flashcards and quizzes for Logical Reasoning and Reading Comprehension, a week-by-week study plan, and a schedule that brings each card back right before you'd forget it.</p></details><details><summary>How is this different from re-reading my notes?</summary><p>Re-reading feels productive but fades fast. LSAT Recall asks you questions instead, and schedules each card to return just before you would forget it. Cards you know well wait longer. Cards you miss come back sooner.</p></details><details><summary>How do the questions work?</summary><p>New cards usually start as multiple choice or true/false. As you get a card right more often, it shifts toward typing the answer yourself. After each answer you say whether you knew it or guessed, and that decides when the card returns.</p></details><details><summary>Is it free?</summary><p>Access is provided through Valedictorian Prep. For pricing or access questions, email lsat@valedictorianprep.com.</p></details><details><summary>Do I need a study plan?</summary><p>No. You can open any deck whenever you like. If you want structure, start a 12-week plan for Logical Reasoning or Reading Comprehension. You can switch to a faster pace or a two-week cram mode at any time.</p></details><details><summary>Does it cover logic games?</summary><p>No. The current LSAT no longer has a logic games section, so LSAT Recall focuses on Logical Reasoning and Reading Comprehension.</p></details><details><summary>Can I use it on my phone?</summary><p>Yes. It works in any modern browser on a phone, tablet or laptop, and your progress follows your account. You can also add it to your home screen from your browser's menu to open it like an app.</p></details><details><summary>Who can see my progress?</summary><p>You can see all of it. Your tutor at Valedictorian Prep can also see how you are doing so they can help you, and nobody else can.</p></details><details><summary>Why do I have to confirm my email?</summary><p>It keeps your progress tied to you and stops other people from creating accounts with your address. It takes one click on the link we send. If you continue with Google, your email is already verified and there is nothing to confirm.</p></details><details><summary>I did not get the confirmation email. What now?</summary><p>Check your spam or promotions folder first, then press Resend on the confirmation screen. If it still does not arrive, write to lsat@valedictorianprep.com.</p></details><details><summary>I forgot my password.</summary><p>Choose Forgot password on the sign-in form and enter your email. We will send a link to set a new one.</p></details></div>
+</div></div></section>
+
+<section class="cta"><div class="wrap rv">
+  <h2>Your next 20 cards <em>are waiting.</em></h2>
+  <p>Create your account in about a minute and start your first session.</p>
+  <div class="acts"><a class="btn lg" href="#auth" data-go="signup">Create your account<svg class="ic" style="width:20px;height:20px"><use href="#i-arrow"/></svg></a><a class="btn ghost lg" href="#auth" data-go="signin">Sign in</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fi"><div><a class="brand" href="#"><span class="logo">L</span>LSAT Recall</a><p style="margin:12px 0 0;max-width:26em">A study app from Valedictorian Prep for Logical Reasoning and Reading Comprehension.</p></div>
+  <div class="fl"><a href="#auth" data-go="signin">Sign in</a><a href="#auth" data-go="signup">Create account</a><a href="#faq">FAQ</a><a href="mailto:lsat@valedictorianprep.com">Contact</a></div></div>
+  <p class="legal">LSAT&reg; is a registered trademark of the Law School Admission Council, Inc. LSAT Recall is an independent product of Valedictorian Prep and is not affiliated with or endorsed by LSAC. &copy; 2026 Valedictorian Prep.</p>
+</div></footer>
+
+<div class="sticky" id="sticky"><span>Start remembering more</span><a class="btn sm" href="#auth" data-go="signup">Create account</a></div>
+
+<script>
+(function(){
+var de=document.documentElement;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function safe(f){try{f()}catch(e){if(window.console)console.warn(e)}}
+
+/* header turns solid after scrolling */
+safe(function(){var hd=document.getElementById("top");function s(){hd.classList.toggle("s",window.scrollY>8)}addEventListener("scroll",s,{passive:true});s();});
+
+/* count-up numbers */
+function countUp(el){var to=+el.getAttribute("data-to"),t0=null;if(!to||reduce){el.textContent=to.toLocaleString("en-US");return}
+ function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/1100),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString("en-US");if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step)}
+
+/* scroll reveal, counters, curve */
+safe(function(){
+ var rvs=[].slice.call(document.querySelectorAll(".rv"));
+ if(!("IntersectionObserver" in window)||reduce){rvs.forEach(function(e){e.classList.add("in")});[].forEach.call(document.querySelectorAll(".cnt"),function(c){c.textContent=(+c.getAttribute("data-to")).toLocaleString("en-US")});return}
+ [].forEach.call(document.querySelectorAll(".cnt"),function(c){c.textContent="0"});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add("in");io.unobserve(t);[].forEach.call(t.querySelectorAll(".cnt"),countUp)})},{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+ rvs.forEach(function(e){io.observe(e)});
+ /* safety net: never leave content hidden */
+ setTimeout(function(){rvs.forEach(function(e){if(!e.classList.contains("in")&&e.getBoundingClientRect().top<innerHeight)e.classList.add("in")})},2500);
+});
+
+/* sticky mobile bar: hide while the form or the closing banner is on screen */
+safe(function(){
+ var st=document.getElementById("sticky"),au=document.getElementById("auth"),cta=document.querySelector(".cta");
+ if(!st||!("IntersectionObserver" in window))return;
+ var a=false,c=false;function upd(){st.classList.toggle("on",!a&&!c&&window.scrollY>400)}
+ new IntersectionObserver(function(e){a=e[0].isIntersecting;upd()}).observe(au);
+ if(cta)new IntersectionObserver(function(e){c=e[0].isIntersecting;upd()}).observe(cta);
+ addEventListener("scroll",upd,{passive:true});
+});
+
+/* try-a-card demo */
+safe(function(){
+ var root=document.getElementById("demo-card");if(!root)return;
+ var CARDS=[
+  {q:"\u201COnly if\u201D introduces the\u2026",o:["Sufficient condition","Necessary condition","Biconditional","Contrapositive"],a:1,e:"\u201CA only if B\u201D means A \u2192 B. Whatever follows \u201Conly if\u201D must be true, so it is the necessary condition."},
+  {q:"Contrapositive of A \u2192 B",o:["not B \u2192 not A","B \u2192 A","not A \u2192 not B","A \u2192 not B"],a:0,e:"Flip and negate both terms. B \u2192 A is the converse and not A \u2192 not B is the inverse. Neither has to be true."},
+  {q:"\u201CA unless B\u201D translates to\u2026",o:["If not B, then A","If B, then A","If A, then B","If not A, then not B"],a:0,e:"\u201CUnless\u201D means \u201Cif not\u201D. Negate the term after \u201Cunless\u201D and it becomes the sufficient condition."}
+ ];
+ var i=0,score=0,res=[],locked=false;
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+ function head(){var h=el("div","dh");h.appendChild(el("span","chip","Card "+Math.min(i+1,CARDS.length)+" of "+CARDS.length));var d=el("div","dots");d.setAttribute("aria-hidden","true");CARDS.forEach(function(_,k){d.appendChild(el("i",k<res.length?(res[k]?"ok":"no"):k===i?"on":""))});h.appendChild(d);return h}
+ function draw(){
+  root.textContent="";locked=false;
+  if(i>=CARDS.length)return done();
+  var c=CARDS[i],idx=shuffle([0,1,2,3]),correct=idx.indexOf(c.a);
+  root.appendChild(head());
+  root.appendChild(el("div","dq",c.q));
+  var box=el("div","opts");box.setAttribute("role","group");box.setAttribute("aria-label","Answer choices");
+  var fb=el("div");
+  idx.forEach(function(oi,k){
+   var b=el("button","opt");b.type="button";b.setAttribute("data-k",k);
+   b.appendChild(el("span","n",String(k+1)));b.appendChild(el("span","t",c.o[oi]));
+   b.addEventListener("click",function(){pick(k,correct,box,fb,c)});
+   box.appendChild(b)});
+  root.appendChild(box);root.appendChild(fb);
+ }
+ function pick(k,correct,box,fb,c){
+  if(locked)return;locked=true;
+  var bs=box.querySelectorAll(".opt"),right=k===correct;
+  [].forEach.call(bs,function(b,j){b.disabled=true;if(j===correct)b.classList.add("ok");else if(j===k)b.classList.add("no");else b.classList.add("dim")});
+  if(right)score++;res.push(right);
+  var dots=root.querySelectorAll(".dots i");if(dots[i])dots[i].className=right?"ok":"no";
+  fb.className="fb "+(right?"ok":"no");fb.setAttribute("role","status");
+  fb.appendChild(el("b",null,right?"Correct.":"Not quite."));
+  fb.appendChild(document.createTextNode(c.e));
+  fb.appendChild(el("span","later",right?"In the app, this card would come back later.":"In the app, this card would come back sooner."));
+  var n=el("button","btn dark sm go",i<CARDS.length-1?"Next card":"See your result");n.type="button";
+  n.addEventListener("click",function(){i++;draw();var f=root.querySelector(".opt");if(f&&i<CARDS.length)f.focus({preventScroll:true})});
+  fb.appendChild(n);n.focus({preventScroll:true});
+ }
+ function done(){
+  var w=el("div","dres");
+  w.appendChild(el("div","score",score+"/"+CARDS.length));
+  w.appendChild(el("h3",null,score===3?"Nicely done.":score===2?"Close. One to revisit.":"Those cards would come back soon."));
+  w.appendChild(el("p",null,"That's one loop. In LSAT Recall every card you answer goes back on a schedule: miss it and it returns soon, nail it and it waits longer."));
+  var a=el("div","acts");
+  var cta=el("a","btn","Create your account");cta.href="#auth";cta.setAttribute("data-go","signup");a.appendChild(cta);
+  var again=el("button","btn line","Try again");again.type="button";again.addEventListener("click",function(){i=0;score=0;res=[];draw()});a.appendChild(again);
+  w.appendChild(a);root.appendChild(head());root.appendChild(w);
+ }
+ root.addEventListener("keydown",function(e){if(locked||!/^[1-4]$/.test(e.key))return;var b=root.querySelectorAll(".opt")[+e.key-1];if(b)b.click()});
+ draw();
+});
+})();
+</script>
+<script src="firebase-config.js"></script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const V="10.14.1",B="https://www.gstatic.com/firebasejs/"+V+"/";
+const cfg=window.FIREBASE_CONFIG;
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const panels={form:$("p-form"),reset:$("p-reset"),verify:$("p-verify")};
+const show=k=>{Object.entries(panels).forEach(([n,e])=>e.classList.toggle("hidden",n!==k));};
+const say=(id,t,ok)=>{const m=$(id);m.className="msg "+(ok?"ok":"err");m.textContent=t;};
+const clear=()=>document.querySelectorAll(".msg").forEach(m=>{m.className="msg";m.textContent="";});
+const seen=()=>{try{return localStorage.getItem("lsr_seen")==="1"}catch(e){return false}};
+const mark=()=>{try{localStorage.setItem("lsr_seen","1")}catch(e){}};
+
+/* tabs: new visitors land on "Create account", returning students on "Sign in" */
+let curTab="up";
+const tab=k=>{curTab=k;const up=k==="up";
+ $("t-up").setAttribute("aria-selected",up);$("t-in").setAttribute("aria-selected",!up);
+ $("f-up").classList.toggle("hidden",!up);$("f-in").classList.toggle("hidden",up);
+ $("h-up").classList.toggle("hidden",!up);$("h-in").classList.toggle("hidden",up);
+ $("or-t").textContent=up?"or sign up with email":"or sign in with email";clear();};
+$("t-up").onclick=()=>tab("up");$("t-in").onclick=()=>tab("in");
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+{const h=location.hash;tab(h==="#signin"?"in":h==="#signup"?"up":seen()?"in":"up");}
+
+/* every "create account" / "sign in" link takes you to the card and focuses the first field */
+const go=k=>{show("form");tab(k==="signin"?"in":"up");
+ $("auth").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+ setTimeout(()=>$(k==="signin"?"in-email":"up-name").focus({preventScroll:true}),reduce?0:500);};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-go]");if(!a)return;e.preventDefault();go(a.dataset.go);});
+
+document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.show),h=i.type==="password";i.type=h?"text":"password";b.textContent=h?"Hide":"Show";b.setAttribute("aria-label",h?"Hide password":"Show password");});
+$("to-reset").onclick=()=>{clear();$("rs-email").value=$("in-email").value;show("reset");};
+$("rs-back").onclick=()=>{clear();show("form");tab("in");};
+
+/* password strength */
+function score(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return s;}
+$("up-pw").addEventListener("input",e=>{const s=score(e.target.value),m=$("meter");m.style.width=(s*20)+"%";m.style.background=s<=2?"#b3261e":s<=3?"#e0a526":"#14935f";$("meter-t").textContent=!e.target.value?"Use 8+ characters, mixing letters and numbers.":s<=2?"Weak: add length, numbers or capitals.":s<=3?"Okay. A little longer would be better.":"Strong password.";});
+
+const friendly=c=>({"auth/invalid-email":"That email address does not look right.","auth/email-already-in-use":"An account with this email already exists. Try signing in instead.","auth/weak-password":"Choose a stronger password (at least 8 characters).","auth/invalid-credential":"Email or password is incorrect.","auth/wrong-password":"Email or password is incorrect.","auth/user-not-found":"Email or password is incorrect.","auth/too-many-requests":"Too many attempts. Wait a few minutes and try again.","auth/network-request-failed":"Network problem. Check your connection and try again.","auth/popup-closed-by-user":"The Google window was closed before finishing.","auth/cancelled-popup-request":"","auth/popup-blocked":"Your browser blocked the Google window. Allow pop-ups and try again.","auth/operation-not-allowed":"This sign-in method is not turned on yet. Please tell your teacher.","auth/user-disabled":"This account has been disabled."}[c]||"Something went wrong. Please try again.");
+const busy=(b,on,t)=>{b.disabled=on;if(t)b.dataset.t=b.dataset.t||b.textContent,b.textContent=on?t:b.dataset.t;};
+const ok=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+/* forms never submit natively, and say so if Firebase has not loaded yet */
+let ready=false;
+const early={"f-up":"m-up","f-in":"m-in","p-reset":"m-rs"};
+Object.entries(early).forEach(([f,m])=>{$(f).onsubmit=e=>{e.preventDefault();if(ready==="failed")return;say(m,"Still loading. Try again in a moment.");};});
+$("b-g").onclick=()=>{if(ready==="failed")return;say($("f-up").classList.contains("hidden")?"m-in":"m-up","Still loading. Try again in a moment.");};
+
+/* open-your-inbox shortcut for common providers */
+const MAIL={"gmail.com":["Gmail","https://mail.google.com/mail/u/0/#inbox"],"googlemail.com":["Gmail","https://mail.google.com/mail/u/0/#inbox"],"outlook.com":["Outlook","https://outlook.live.com/mail/0/"],"hotmail.com":["Outlook","https://outlook.live.com/mail/0/"],"live.com":["Outlook","https://outlook.live.com/mail/0/"],"msn.com":["Outlook","https://outlook.live.com/mail/0/"],"yahoo.com":["Yahoo Mail","https://mail.yahoo.com/"],"ymail.com":["Yahoo Mail","https://mail.yahoo.com/"],"icloud.com":["iCloud Mail","https://www.icloud.com/mail"],"me.com":["iCloud Mail","https://www.icloud.com/mail"],"mac.com":["iCloud Mail","https://www.icloud.com/mail"],"proton.me":["Proton Mail","https://mail.proton.me/"],"protonmail.com":["Proton Mail","https://mail.proton.me/"]};
+const mailFor=em=>MAIL[(String(em).split("@")[1]||"").toLowerCase()]||null;
+
+async function boot(){
+ if(!cfg||!cfg.apiKey){document.querySelectorAll("button.btn.full,#b-g").forEach(b=>b.disabled=true);say("m-in","Sign-in is not configured yet.");say("m-up","Sign-in is not configured yet.");ready="failed";return;}
+ let A,Au;
+ try{[A,Au]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js")]);}
+ catch(e){document.querySelectorAll("button.btn.full,#b-g").forEach(b=>b.disabled=true);const m="We couldn't reach the sign-in service. Check your connection and reload the page.";say("m-in",m);say("m-up",m);ready="failed";return;}
+ const app=A.initializeApp(cfg),auth=Au.getAuth(app);
+ const here=location.origin+location.pathname.replace(/[^\/]*$/,"");
+ const toApp=()=>{mark();location.replace(here+"app.html");};
+ let cool=0,coolT=null,poll=null,pollN=0;
+ const startCool=()=>{cool=45;const b=$("b-vresend");b.disabled=true;clearInterval(coolT);coolT=setInterval(()=>{cool--;if(cool<=0){clearInterval(coolT);b.disabled=false;b.textContent="Resend email";}else b.textContent="Resend email ("+cool+"s)";},1000);};
+ const sendVerify=async u=>{try{await Au.sendEmailVerification(u,{url:here+"index.html"});}catch(e){if(e&&(e.code==="auth/too-many-requests"||e.code==="auth/network-request-failed"))throw e;await Au.sendEmailVerification(u);}startCool();};
+ const inVerify=()=>!panels.verify.classList.contains("hidden");
+ const stopPoll=()=>{clearInterval(poll);poll=null;};
+ const check=async()=>{const u=auth.currentUser;if(!u||!inVerify()){stopPoll();return;}try{await u.reload();if(u.emailVerified){stopPoll();await u.getIdToken(true);toApp();}}catch(e){}};
+ const startPoll=()=>{stopPoll();pollN=0;poll=setInterval(()=>{if(++pollN>225){stopPoll();return;}check();},4000);};
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inVerify())check();});
+ const verifyPanel=u=>{$("v-email").textContent=u.email;clear();show("verify");
+  const m=mailFor(u.email),a=$("v-mail");if(m){a.textContent="Open "+m[0];a.href=m[1];a.classList.remove("hidden");}else a.classList.add("hidden");
+  startPoll();};
+ Au.onAuthStateChanged(auth,u=>{if(!u)return;if(u.emailVerified)toApp();else if(!inVerify())verifyPanel(u);});
+
+ $("f-in").onsubmit=async e=>{e.preventDefault();clear();const em=$("in-email").value.trim(),pw=$("in-pw").value;if(!ok(em))return say("m-in","Enter a valid email address.");if(!pw)return say("m-in","Enter your password.");
+  busy($("b-in"),true,"Signing in\u2026");try{const r=await Au.signInWithEmailAndPassword(auth,em,pw);await r.user.reload();if(r.user.emailVerified)toApp();else verifyPanel(r.user);}catch(x){say("m-in",friendly(x.code));}busy($("b-in"),false);};
+
+ $("f-up").onsubmit=async e=>{e.preventDefault();clear();const n=$("up-name").value.trim(),em=$("up-email").value.trim(),pw=$("up-pw").value;
+  if(n.length<2)return say("m-up","Enter your full name.");if(!ok(em))return say("m-up","Enter a valid email address.");if(pw.length<8)return say("m-up","Password must be at least 8 characters.");if(!/\d/.test(pw)||!/[A-Za-z]/.test(pw))return say("m-up","Use both letters and numbers in your password.");
+  busy($("b-up"),true,"Creating account\u2026");
+  try{const r=await Au.createUserWithEmailAndPassword(auth,em,pw);
+   try{await Au.updateProfile(r.user,{displayName:n});}catch(x){}
+   verifyPanel(r.user);
+   try{await sendVerify(r.user);}catch(x){say("m-v","Your account is ready, but we couldn't send the email just now. Press Resend email to try again.");}
+  }catch(x){say("m-up",friendly(x.code));}
+  busy($("b-up"),false);};
+
+ $("b-g").onclick=async()=>{clear();try{await Au.signInWithPopup(auth,new Au.GoogleAuthProvider());toApp();}catch(x){const m=friendly(x.code);if(m)say($("f-up").classList.contains("hidden")?"m-in":"m-up",m);}};
+
+ $("p-reset").onsubmit=async e=>{e.preventDefault();clear();const em=$("rs-email").value.trim();if(!ok(em))return say("m-rs","Enter a valid email address.");busy($("b-rs"),true,"Sending\u2026");
+  try{await Au.sendPasswordResetEmail(auth,em,{url:here+"index.html"});}catch(x){if(x.code&&!["auth/user-not-found"].includes(x.code)&&x.code!=="auth/invalid-email"){say("m-rs",friendly(x.code));busy($("b-rs"),false);return;}}
+  say("m-rs","If an account exists for that email, a reset link is on its way.",true);busy($("b-rs"),false);};
+
+ $("b-vdone").onclick=async()=>{clear();const u=auth.currentUser;if(!u)return show("form");try{await u.reload();if(u.emailVerified){await u.getIdToken(true);toApp();}else say("m-v","Not confirmed yet. Open the link in the email, then try again.");}catch(x){say("m-v",friendly(x.code));}};
+ $("b-vresend").onclick=async()=>{clear();const u=auth.currentUser;if(!u)return show("form");try{await sendVerify(u);say("m-v","Email sent again.",true);}catch(x){say("m-v",friendly(x.code));}};
+ $("v-out").onclick=async()=>{stopPoll();try{await Au.signOut(auth);}catch(e){}clear();show("form");tab(curTab);};
+ ready=true;
+}
+boot().catch(e=>{if(window.console)console.warn(e);});
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG={apiKey:"AIzaSyC2Z5Fvrmjk2TYH0KxpKj5ad0KGNBmspNY",authDomain:"valedictorian-recall.firebaseapp.com",projectId:"valedictorian-recall",storageBucket:"valedictorian-recall.firebasestorage.app",messagingSenderId:"442489565200",appId:"1:442489565200:web:1edbc6396b4d31afb11a95"};
