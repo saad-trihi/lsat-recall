@@ -2720,9 +2720,9 @@ function buildQ(item,ctx){
     if(tk==="order"){let o=idx(c.steps.length);for(let t=0;t<9&&o.every((v,i)=>v===i);t++)o=idx(c.steps.length);return {type:"order",order:o,picked:[]};}
     if(tk==="flaw")return {type:"flaw"};
     if(tk==="sort")return {type:"sort",order:idx(c.items.length),assign:{}};}}
-  const {card,st}=item,wrong=wrongsFor(item),short=card.qtype!=="choice"&&card.back.length<=40&&typeable(card.back),custom=customChoices(card);
+  const {card,st}=item,wrong=wrongsFor(item),short=card.qtype!=="choice"&&card.back.length<=40&&typeable(card.back)&&(card.qtype==="typed"||card.back.split(/\s+/).length<=3||/[→↔]/.test(card.back)||isVar(card.back)),custom=customChoices(card);
   let type=card.qtype&&card.qtype!=="auto"&&card.qtype!=="choice"?card.qtype:null;
-  if(!type&&item.force){type=item.force;if(type==="typed"&&!short)type=wrong.length?"mc":"flip";}
+  if(!type&&item.force){type=item.force;if(type==="typed"&&(!short||(st&&st.lastOk===false)))type=wrong.length?"mc":"flip";}
   if(type==="flip"&&ctx==="test")type=wrong.length?"mc":"typed";
   if((type==="mc"||type==="tf")&&!wrong.length)type="typed";
   if(!type){
@@ -2733,7 +2733,7 @@ function buildQ(item,ctx){
       else if(lvl===0)type=wrong.length>=2?"mc":"tf";
       else if(lvl===1)type=Math.random()<.4?"tf":(wrong.length>=2?"mc":"tf");
       else type=short&&Math.random()<.65?"typed":(wrong.length>=2?(Math.random()<.7?"mc":"tf"):"tf");
-      if((item.requeued||item.reinforce)&&short)type="typed";else if(item.reinforce&&type==="tf"&&wrong.length>=2)type="mc";}
+      if(item.requeued&&wrong.length)type=(custom||wrong.length>=2)?"mc":"tf";else if(item.reinforce&&short&&(st.ok||0)>=2)type="typed";else if(item.reinforce&&type==="tf"&&wrong.length>=2)type="mc";else if(item.reinforce&&type==="typed"&&wrong.length)type=(custom||wrong.length>=2)?"mc":"tf";}
   }
   const q={type};
   if(type==="mc")q.options=shuffle([card.back].concat(custom?wrong:wrong.slice(0,3)));
