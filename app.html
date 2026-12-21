@@ -1273,14 +1273,39 @@ select.pill-goal option{color:#10244D;background:#fff}
 .trep{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid var(--line)}
 .tgrid{overflow-x:auto;margin:8px -8px 0;padding:0 8px}
 .theat{table-layout:fixed;min-width:780px}
-.theat td,.tstu td{vertical-align:middle}
-.tstu{min-width:900px}
-.tstu td:last-child .row{flex-wrap:wrap}
-.tstu td:last-child{min-width:140px}
+.theat td{vertical-align:middle}
+.tstu td{vertical-align:middle}
+/* Students table: fixed proportional columns so it always fits the card. The two least important columns drop out when the card is narrow, and on phones the rows become tap cards. Everything stays one tap away on the student page. */
+#stu-table{container-type:inline-size}
+.tstu{table-layout:fixed;width:100%}
+.tstu .lr-th{white-space:normal;vertical-align:bottom;line-height:14px;letter-spacing:.05em}
 .tstu .lr-th,.tstu .lr-td{padding-left:10px;padding-right:10px}
 .tstu .lr-th:first-child,.tstu .lr-td:first-child{padding-left:12px}
-.tstu .lr-bar{width:48px!important}
-.tstu td .lr-chip{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tstu th:nth-child(1){width:18%}.tstu th:nth-child(2){width:10.5%}.tstu th:nth-child(3){width:6.5%}.tstu th:nth-child(4){width:6.5%}.tstu th:nth-child(5){width:9%}.tstu th:nth-child(6){width:10%}.tstu th:nth-child(7){width:8.5%}.tstu th:nth-child(8){width:17%}.tstu th:nth-child(9){width:14%}
+.tstu td:first-child .lr-label{white-space:normal;overflow-wrap:anywhere}
+.tstu td{overflow-wrap:anywhere}
+.tstu td:last-child .row{flex-wrap:wrap}
+.tstu .lr-bar{flex:0 0 40px;width:40px!important}
+.tstu .lr-caption{white-space:nowrap}
+.tstu td .lr-chip{height:auto;min-height:26px;max-width:100%;padding:3px 10px;white-space:normal;text-align:left;line-height:16px;border-radius:14px}
+.stucards{display:none}
+.stucard{display:flex;width:100%;gap:12px;align-items:flex-start;padding:14px 8px;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.stucard:first-child{border-top:0}
+.stucard:hover{background:var(--surface-2)}
+.stucard:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.stucard__m{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.stucard__t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.stucard__acc{flex:none;font-size:16px;font-weight:700}
+.stucard__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.stucard .lr-chip{height:auto;min-height:26px;padding:3px 10px;white-space:normal;text-align:left;line-height:16px;border-radius:14px}
+@container (max-width:999px){
+  .tstu th:nth-child(4),.tstu td:nth-child(4),.tstu th:nth-child(7),.tstu td:nth-child(7){display:none}
+  .tstu th:nth-child(1){width:18%}.tstu th:nth-child(2){width:13%}.tstu th:nth-child(3){width:9.5%}.tstu th:nth-child(5){width:11%}.tstu th:nth-child(6){width:11.5%}.tstu th:nth-child(8){width:20.5%}.tstu th:nth-child(9){width:16.5%}.tstu td:nth-child(2){white-space:normal!important}
+}
+@container (max-width:759px){
+  .tstu{display:none}
+  .stucards{display:block}
+}
 .lr-table .r{text-align:right}
 .lr-table tr.click{cursor:pointer}
 .lr-table tr.click:hover td{background:var(--surface-2)}
@@ -1296,6 +1321,11 @@ select.pill-goal option{color:#10244D;background:#fff}
 /* loose selects in legacy forms */
 .content select:not(.pill-goal):not(.mini){height:44px;padding:0 34px 0 12px;border:1.5px solid var(--control);border-radius:var(--radius-md);background-color:var(--surface);color:var(--text);-webkit-appearance:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A93A6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .content select:not(.pill-goal):not(.mini):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* long topic names and student names from real class data */
+.theat .lr-th{white-space:normal;overflow-wrap:break-word;hyphens:auto;vertical-align:bottom;line-height:14px;letter-spacing:.05em;padding-left:8px;padding-right:8px}
+.theat .lr-th:first-child{width:190px;padding-left:12px}
+.theat .lr-th:last-child{width:120px}
+.theat .lr-label{overflow-wrap:anywhere}
 
 /* ==== 50_plan.css ==== */
 /* ---------- Study plan (Today, Roadmap, Guide, Setup, Behind, Locked, Teacher) ---------- */
@@ -2261,7 +2291,7 @@ function studentRows(rows){
     <td class="lr-td r" style="font-weight:700">${r.acc==null?"–":pct(r.acc)}</td>
     <td class="lr-td"><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="lr-bar" style="width:64px"><div class="lr-bar__fill lr-bar__fill--good" style="width:${Math.round(r.ov.mastery*100)}%"></div></div><span class="lr-caption">${pct(r.ov.mastery)}</span></div></td>
     <td class="lr-td r">${r.done}<span class="lr-caption lr-muted"> / ${nd}</span></td><td class="lr-td">${r.weak?`<span class="lr-chip lr-chip--bad" title="${esc(tagLabel(r.weak.tag))}: ${pct(r.weak.acc)} correct">${esc(tagLabel(r.weak.tag))} · ${pct(r.weak.acc)}</span>`:`<span class="lr-muted">–</span>`}</td>
-    <td class="lr-td"><div class="row" style="gap:4px">${r.flags.map(f=>`<span class="lr-chip lr-chip--${chipK[f[0]]||"quiet"}">${esc(f[1])}</span>`).join("")}</div></td></tr>`;}).join("")}</tbody></table>`;}
+    <td class="lr-td"><div class="row" style="gap:4px">${r.flags.map(f=>`<span class="lr-chip lr-chip--${chipK[f[0]]||"quiet"}">${esc(f[1])}</span>`).join("")}</div></td></tr>`;}).join("")}</tbody></table><div class="stucards">${rows.map(stuCard).join("")}</div>`;}
 
 /* ---------- teacher: one student ---------- */
 function patterns(answers){
@@ -3622,6 +3652,9 @@ function topicCard(rows,order){
     <div class="tgrid"><table class="lr-table theat"><thead><tr><th class="lr-th">Student</th>${cols.map(g=>`<th class="lr-th" style="text-align:center">${esc(g.name.replace(/^LR · /,""))}</th>`).join("")}<th class="lr-th">Cards this week</th></tr></thead><tbody>
     ${sorted.map(r=>`<tr class="click" data-act="open-student" data-id="${esc(r.id)}" tabindex="0"><td class="lr-td"><div class="row" style="gap:10px;flex-wrap:nowrap">${tAv(r.name)}<b class="lr-label">${esc(r.name)}</b></div></td>${cols.map(g=>{const c=cellOf(r.p,g);return `<td class="lr-td" style="padding:8px">${heatCell(c.seen,c.ok)}</td>`;}).join("")}<td class="lr-td">${tSpark(r.p)}</td></tr>`).join("")}</tbody></table></div>
     <div class="spread" style="gap:16px;margin-top:14px"><div class="row" style="gap:8px"><span class="lr-caption lr-muted">Accuracy</span>${legend}</div><span class="lr-caption lr-muted">The number is always shown, so the color never carries the meaning alone.</span></div></section>`;}
+function stuCard(r){const goal=r.p.goal||20,chipK={bad:"bad",warn:"warn",good:"good"};
+  const chips=(r.weak?`<span class="lr-chip lr-chip--bad">${esc(tagLabel(r.weak.tag))} · ${pct(r.weak.acc)}</span>`:"")+r.flags.map(f=>`<span class="lr-chip lr-chip--${chipK[f[0]]||"quiet"}">${esc(f[1])}</span>`).join("");
+  return `<button type="button" class="stucard" data-act="open-student" data-id="${esc(r.id)}">${tAv(r.name)}<span class="stucard__m"><span class="stucard__t"><b class="lr-label">${esc(r.name)}</b><span class="stucard__acc">${r.acc==null?"–":pct(r.acc)}<span class="lr-caption lr-muted"> correct</span></span></span><span class="lr-caption lr-muted">${ago(r.p.lastActive)}${r.streak>=2?` · ${r.streak}-day streak`:""} · Today ${r.today} / ${goal}</span>${chips?`<span class="stucard__chips">${chips}</span>`:""}</span></button>`;}
 ACT["scroll-students"]=()=>{const el=document.getElementById("stu-card");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});};
 const PL_PRESETS=[[2,"Cram"],[8,"Fast"],[12,"Standard"],[16,"Relaxed"]];
 const PL_SPARE_MIN=7;
