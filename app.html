@@ -890,7 +890,12 @@ select.mini{cursor:pointer}
 .obs .dot{margin-top:6px}
 .wrongs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .wrongs span{font-size:13px;background:var(--error-soft);color:var(--error);padding:1px 8px;border-radius:6px;max-width:100%;overflow-wrap:anywhere;font-weight:500}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:var(--hero);color:var(--on-hero);padding:0 18px;min-height:48px;display:flex;align-items:center;border-radius:var(--radius-md);font-size:14px;font-weight:500;z-index:50;max-width:calc(100% - 32px);box-shadow:var(--shadow-2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;width:max-content;max-width:min(520px,calc(100% - 32px));min-height:48px;padding:10px 18px 10px 14px;border:1px solid var(--hero-line);border-radius:var(--radius-md);background:var(--hero);color:var(--on-hero);font-size:14px;line-height:20px;font-weight:500;z-index:60;box-shadow:var(--shadow-2);animation:toast-in .2s ease-out both}
+.toast__i{flex:none;display:inline-flex;color:var(--brass-400)}
+.toast--alert .toast__i{color:#FFA595}
+.toast__t{min-width:0;overflow-wrap:anywhere}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}}
 @media (max-width:900px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}body.focusing .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
 .skel{padding:60px 20px;text-align:center;color:var(--text-2)}
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--error-soft);padding:8px 12px;border-radius:var(--radius-md)}
@@ -1541,6 +1546,16 @@ label.plchk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--p
 .plcardt:first-child{border-top:0}
 .plcardt .plwho{flex:1 1 auto;min-width:0}
 
+/* Phones: the Start button stays visible above the tab bar while the Setup screen is filled in */
+.plsticky{display:none}
+@media (max-width:900px){
+  .plsticky{display:flex;align-items:center;gap:12px;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:20;margin-top:16px;padding:10px 10px 10px 16px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-2)}
+  .plsticky__t{flex:1 1 auto;min-width:0}
+  .plsticky .lr-btn{flex:none}
+  .plpv__cta>.lr-btn--accent,.plpv__cta>.lr-btn--primary{display:none}
+  body:has(.plsticky) .toast{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+}
+
 </style>
 
 <div id="app" class="lr"><div class="skel">Loading LSAT Recall…</div></div>
@@ -1614,8 +1629,13 @@ function symPad(ans,target){const arrows=[["→",/→/],["↔",/↔/],["←s→"
   const has=arrows.concat(/\bnot\b/.test(ans)?[["not ",/./]]:[]);
   return `<div class="sympad" role="group" aria-label="Symbols"><span class="xs faint">Insert:</span>${has.map(([g])=>`<button type="button" class="btn sym" data-act="ins" data-id="${g}" data-target="${target}" aria-label="Insert ${g.trim()}">${g.trim()}</button>`).join("")}<span class="xs faint">or type -&gt; and &lt;-&gt;</span></div>`;}
 function streakOf(days){if(!days||!days.length)return 0;const set=new Set(days);let t=Date.now();if(!set.has(dayKey(t)))t-=DAY;let n=0;while(set.has(dayKey(t))){n++;t-=DAY;}return n;}
-function toast(msg){S.toast=msg;renderToast();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast="";renderToast();},2800);}
-function renderToast(){let el=document.getElementById("toast");if(!S.toast){if(el)el.remove();return;}if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el);}el.textContent=S.toast;}
+function toast(msg,o){S.toast=String(msg==null?"":msg);S.toastKind=(o&&o.kind)||null;renderToast();clearTimeout(toast.t);const n=S.toast.length;toast.t=setTimeout(()=>{S.toast="";renderToast();},Math.min(7000,Math.max(2800,1600+n*45)));}
+function renderToast(){let el=document.getElementById("toast");if(!S.toast){if(el)el.remove();return;}
+  if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");document.body.appendChild(el);}
+  const raw=S.toast,k=S.toastKind||toastKind(raw);
+  el.className="toast toast--"+k;
+  el.innerHTML=`<span class="toast__i">${icon(k==="alert"?"alert":k==="sparkle"?"sparkle":k==="info"?"info":"check",20)}</span><span class="toast__t"></span>`;
+  el.lastChild.textContent=raw.replace(/^🎉\s*/,"");}
 const pubDecks=()=>S.decks.filter(d=>d.published);
 /* ---------- built-in library, graded difficulty, content fixes ----------
    The built-in decks ship inside this page, so they never need a database write. A copy saved in the database (an owner edit) wins by id,
@@ -1829,7 +1849,7 @@ function usersView(){
     ${S.pwAsk?`<div class="stack" style="gap:8px"><p class="small"><b>${pw?"Turn the paywall off?":`Turn the paywall on?`}</b> ${pw?"Everyone gets full access again.":`${uncovered} student${uncovered===1?"":"s"} without a plan will drop to the free tier. Grant Premium to the ones who should keep it first (select them below).`}</p><div class="row"><button class="btn primary" data-act="paywall-set" data-id="${pw?"off":"on"}">Yes, turn ${pw?"off":"on"}</button><button class="btn" data-act="paywall-no">Cancel</button></div></div>`:""}</div>`;
   const bulk=n?`<div class="panel row" style="gap:8px;flex-wrap:wrap;align-items:center"><b>${n} selected</b><select id="bulk-until" aria-label="Premium length"><option value="30">30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">No end date</option></select><button class="btn primary" data-act="bulk-grant">Grant Premium</button><button class="btn" data-act="bulk-free">Set to Free</button><button class="btn" data-act="bulk-clear">Clear</button></div>`:"";
   const det=S.userOpen?userDetail(S.userOpen):"";
-  return `<div><h1>Users</h1><p class="muted">Everyone who has signed up, and what plan they're on.</p></div>${pubBox}${pwBox}${billingBox()}${det}
+  return `${pageHead("Valedictorian Prep · people","Users",{sub:"Everyone who has signed up, and what plan they're on."})}${pubBox}${pwBox}${billingBox()}${det}
   <div class="panel stack"><div class="row" style="gap:10px;flex-wrap:wrap"><label class="search" style="flex:1;min-width:200px">${icon("search",18)}<input id="users-search" placeholder="Search name or email" value="${esc(S.uq||"")}" aria-label="Search users"></label>
     <select id="users-filter" aria-label="Filter"><option value="all">All (${rows.length})</option><option value="premium" ${S.uf==="premium"?"selected":""}>Premium</option><option value="free" ${S.uf==="free"?"selected":""}>Free</option><option value="blocked" ${S.uf==="blocked"?"selected":""}>Blocked</option></select><button class="btn" data-act="users-all">Select all shown</button></div>
     ${bulk}<div class="tablewrap" id="users-rows">${userRowsHtml()}</div></div>`;}
@@ -2097,7 +2117,7 @@ function myCardsPromo(p){const n=mineDecks().length;return `<section class="pane
 function planHome(p){if(!plS(p))return `<section class="panel row" style="gap:14px"><div class="grow stack" style="gap:2px"><h2>${PX.name} study plan</h2><span class="small muted">Twelve units, one skill each. Choose a pace from a 2-week cram to 16 weeks.</span></div><button class="btn primary" data-act="tab" data-id="plan">Open the plan</button></section>`;const i=planUnit(p),u=PLAN[i];return `<section class="panel row" style="gap:14px"><span class="chip acc">Unit ${u.w} of 12</span><div class="grow stack" style="gap:2px"><b>${esc(u.t)}</b><span class="small muted">${esc(planWhen(p,planWin(planT(p))[i],planT(p)))} · Checkpoint: ${esc(u.ck)}</span></div><button class="btn primary" data-act="tab" data-id="plan">Open the plan</button></section>`;}
 function assignView(){const gs=grouped(pubDecks()),studs=S.students.filter(x=>x.data),list=assigns().slice().sort((a,b)=>String(a.due||"9999").localeCompare(String(b.due||"9999")));
   const opts=`<optgroup label="Whole collections">${gs.map(g=>`<option value="cat:${esc(g.name)}">${esc(g.name)} (${g.decks.length} decks)</option>`).join("")}</optgroup>${gs.map(g=>`<optgroup label="Decks · ${esc(g.name)}">${g.decks.map(d=>`<option value="deck:${esc(d.id)}">${esc(shortTitle(d))}</option>`).join("")}</optgroup>`).join("")}`;
-  return `<div><h1>Assignments</h1><p class="muted">Assign a deck or a whole collection with a due date. Students see it on their Home page with their progress, and you see who has finished.</p></div>
+  return `${pageHead("Valedictorian Prep · assigned work","Assignments",{sub:"Assign a deck or a whole collection with a due date. Students see it on their Home page with their progress, and you see who has finished."})}
   <section class="panel stack"><h2>New assignment</h2><div class="row" style="align-items:flex-end;gap:12px"><label class="field grow" style="min-width:240px"><span class="label">What to study</span><select id="as-ref">${opts}</select></label><label class="field"><span class="label">Due</span><input type="date" id="as-due"></label><label class="field grow" style="min-width:200px"><span class="label">Note (optional)</span><input id="as-note" maxlength="140" placeholder="Finish before Thursday's session"></label><button class="btn primary" data-act="assign-add">Assign</button></div></section>
   ${list.length?list.map(a=>{const rows=studs.map(s=>({s,pr:assignProg(s.data,a)})),done=rows.filter(x=>x.pr.done).length,todo=rows.filter(x=>!x.pr.done);
     return `<section class="panel stack"><div class="spread"><div class="row" style="gap:10px">${a.due?dueChip({dueDate:a.due}):""}<h2>${esc(assignLabel(a))}</h2></div><button class="btn ghost" data-act="assign-del" data-id="${esc(a.id)}">${icon("x",16)} Remove</button></div>${a.note?`<p class="small muted">${esc(a.note)}</p>`:""}
@@ -2379,7 +2399,7 @@ function insightsView(){
     (idx[k].card.tags||[]).forEach(tg=>{const T=tagAgg[tg]=tagAgg[tg]||{seen:0,ok:0};T.seen+=st.seen||0;T.ok+=st.ok||0;});}));
   const hardest=Object.entries(agg).filter(([,a])=>a.seen>=3&&a.bad>0).sort((a,b)=>(b[1].bad/b[1].seen)-(a[1].bad/a[1].seen)).slice(0,12);
   const tags=Object.entries(tagAgg).filter(([,t])=>t.seen>=3).sort((a,b)=>a[1].ok/a[1].seen-b[1].ok/b[1].seen);
-  return `<div><h1>Class insights</h1><p class="muted">What the whole class struggles with. Use it to plan your next live session.</p></div>
+  return `${pageHead("Valedictorian Prep · whole class","Class insights",{sub:"What the whole class struggles with. Use it to plan your next live session."})}
   <section class="panel stack"><h2>Deck progress</h2>
     ${decks.length?grouped(decks).map(g=>`<div class="stack" style="gap:10px"><span class="label">${esc(g.name)}</span><div class="grid3">${g.decks.map(d=>{const started=studs.filter(s=>deckStats(s.data,d).c.slice(1).some(Boolean));const avg=started.length?started.reduce((m,s)=>m+deckStats(s.data,d).mastery,0)/started.length:0;const c=[0,0,0,0];studs.forEach(s=>deckStats(s.data,d).c.forEach((v,i)=>c[i]+=v));
       return `<div class="row" style="flex-wrap:nowrap;gap:16px;background:var(--bg);border-radius:14px;padding:14px">${ring(avg,{size:72,sw:9,color:"var(--l3)",text:pct(avg),fs:15,aria:d.title})}<div class="grow stack" style="gap:6px"><b class="trunc" title="${esc(d.title)}">${esc(shortTitle(d))}</b><span class="small muted">${started.length} of ${studs.length} students started</span>${segTrack(c)}</div></div>`;}).join("")}</div></div>`).join(""):`<p class="muted">No published decks yet.</p>`}
@@ -2397,7 +2417,7 @@ function insightsView(){
 
 /* ---------- teacher: decks ---------- */
 function decksView(){
-  const head=`<div class="spread"><div><h1>Library</h1><p class="muted">Students only see published decks. Questions are generated from each card's term and answer.</p></div><button class="btn primary" data-act="new-deck">+ New deck</button></div>`;
+  const head=`${pageHead("Valedictorian Prep · content","Library",{sub:"Students only see published decks. Questions are generated from each card's term and answer.",right:'<button class="btn primary" data-act="new-deck">+ New deck</button>'})}`;
   if(!S.decks.length)return head+`<div class="panel empty"><span style="color:var(--primary)">${icon("lib",44)}</span><h2>No decks yet</h2><p class="muted">A deck is a set of cards, each with a term and its answer. Paste a list to create many at once.</p><button class="btn primary" data-act="new-deck">Create a deck</button></div>`;
   const tile=d=>{const studs=S.students;const started=studs.filter(s=>deckStats(s.data,d).c.slice(1).some(Boolean)).length;const avg=started?studs.reduce((m,s)=>m+deckStats(s.data,d).mastery,0)/studs.length:0;
     return `<button class="deck" data-act="edit-deck" data-id="${esc(d.id)}"><div class="top">${ring(avg,{size:52,sw:6,color:"var(--l3)",text:pct(avg),fs:11,aria:"Class mastery"})}<div class="grow stack" style="gap:4px"><h3>${esc(shortTitle(d)||"Untitled deck")}</h3><div class="row" style="gap:6px">${d.published?`<span class="chip good">Published</span>`:`<span class="chip">Draft</span>`}${dueChip(d)}</div></div></div>
@@ -2557,7 +2577,7 @@ function accountView(){
   if(!a)return `<div><h1>Account</h1></div><div class="panel"><p class="muted">Account settings are available on your LSAT Recall site link.</p></div>`;
   const nm=a.name||S.myName||"",role=S.isOwner?"Teacher":"Student",g=S.me?gameInfo(S.me):null,st=S.me&&S.me.totals||{answers:0,correct:0};
   const row=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line,#e7e3da)"><span class="muted">${k}</span><span style="text-align:right;font-weight:600;word-break:break-all">${v}</span></div>`;
-  return `<div><h1>Account</h1><p class="muted">Your sign-in details and security.</p></div>
+  return `${pageHead("Settings","Account",{sub:"Your sign-in details and security."})}
   <div class="panel stack" style="max-width:640px">
     <div style="display:flex;align-items:center;gap:14px"><span class="logo" style="width:52px;height:52px;font-size:1.4rem;border-radius:14px">${esc((nm||a.email||"?").trim().charAt(0).toUpperCase())}</span><div><b style="font-size:1.1rem">${esc(nm||"No name yet")}</b><div class="muted small">${esc(a.email)}</div></div></div>
     <div>${row("Role",role)}${row("Email",esc(a.email)+(a.verified?' <span class="chip" style="color:#1a7f4b">Verified</span>':' <span class="chip" style="color:#b45309">Not verified</span>'))}${row("Sign-in method",esc(a.method))}${a.created?row("Member since",esc(fmtDay(a.created))):""}${a.last?row("Last sign-in",esc(fmtDay(a.last))):""}${S.isOwner?"":row("Answers recorded",String(st.answers||0))}</div>
@@ -3267,6 +3287,9 @@ Object.assign(ACT,{
 document.addEventListener("click",e=>{if(S.menuOpen&&!(e.target.closest&&e.target.closest(".me"))){S.menuOpen=false;render({keepScroll:true});}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.menuOpen){S.menuOpen=false;render({keepScroll:true});}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(themePref()==="auto")applyTheme("auto");});}catch(e){}
+const TOAST_BAD=/(couldn['’]t|could not|can['’]t|cannot|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|didn['’]t|doesn['’]t|not allowed|blocked|try again|still loading|is full|are full|storage|limit|reached|^enter |^pick |^choose |^give |^write |^add at least|^no cards|no cards to|has no cards|needs at least|^publish the premium|tell your teacher|ask your teacher|check its answer|^that (plan|would|date)|^you have 50|ends after)/i;
+const TOAST_INFO=/^(stubborn card|opening|publishing|payment opens|\d+ new reminders)/i;
+function toastKind(m){if(/^🎉/.test(m))return "sparkle";if(TOAST_BAD.test(m))return "alert";if(TOAST_INFO.test(m)||!/[.!?…)]$/.test(m.trim()))return "info";return "check";}
 const LVLCOL=["--control","--lvl-learning","--lvl-reviewing","--lvl-mastered"];
 function glyph(l,sz){sz=sz||14;const c="var("+LVLCOL[l]+")";let s=`<circle cx="7" cy="7" r="5.75" style="fill:none;stroke:${c};stroke-width:1.5"></circle>`;
   if(l===1)s+=`<path d="M7 7V1.25A5.75 5.75 0 0 1 12.75 7Z" style="fill:${c}"></path>`;else if(l===2)s+=`<path d="M7 1.25A5.75 5.75 0 0 1 7 12.75Z" style="fill:${c}"></path>`;else if(l===3)s+=`<circle cx="7" cy="7" r="5.75" style="fill:${c}"></circle>`;
@@ -4110,7 +4133,7 @@ function plPreview(m,c,d){
     <div style="margin-top:14px">${kv(edit?"Started":"Starts",edit?esc(dDay(c.start)):"Today, "+esc(dDay(c.start)))}${kv("Plan ends",esc(dDay(c.end)))}${kv("Test day",c.test?esc(dDay(c.test)):"Not set")}${c.test?kv("Days between the plan and the test",c.spare<0?`<span style="color:var(--danger,#b3261e)">${c.spare}</span>`:String(c.spare)):""}${kv("Time","About "+planHours(T)+" hours a week")}</div>
     <div style="margin-top:16px"><div class="lr-overline">A TYPICAL WEEKDAY</div><div class="row" style="gap:6px;margin-top:8px">${T===2?plChip("30 min review","info")+plChip("3 h new material","info")+plChip("1 h 30 min timed","info")+plChip("1 h misses","info"):plChip(L.rev+" min review","info")+plChip(L.nm+" min new material","info")+plChip(L.ms+" min misses","info")}</div><div class="lr-caption lr-muted" style="margin-top:8px">${T===2?"About 6 hours every day.":`About ${mTxt(L.total)}. Saturday is 3 to 4 hours of timed practice and Sunday is a 1 hour reset.`}</div></div>
     <div style="margin-top:16px"><div class="lr-overline" style="margin-bottom:6px">THE FIRST THREE UNITS</div>${first}</div>
-    <div class="stack" style="gap:10px;margin-top:18px">${cta}</div>`,24,"flex:1 1 360px;max-width:420px;align-self:flex-start");}
+    <div class="stack plpv__cta" style="gap:10px;margin-top:18px">${cta}</div>`,24,"flex:1 1 360px;max-width:420px;align-self:flex-start");}
 function planSetupView(m,p){
   const d=plDraft(m),c=plDraftCalc(m,d),edit=m.has,today=c.today;
   const tot={lr:plTrackTotals("lr"),rc:plTrackTotals("rc")};
@@ -4125,7 +4148,10 @@ function planSetupView(m,p){
   const pace=plCard(`${plStepNo(++n,"How fast do you want to go?")}<p class="lr-body lr-soft" style="margin:6px 0 16px">We suggest the slowest pace that still ends at least a week before your test, so you get the most time for every unit.</p>${hint}<div class="plgrid4">${cards}</div>${custom}`);
   const base=`<div class="lr-callout lr-callout--accent">${icon("clipboard",20)}<span><b>Baseline test, before you start.</b> ${c.T===2?"On day 1, take":"Before unit 1, take"} one full timed official practice test without studying for it. Score it and mark each miss: misread, trap answer, did not know the rule, or ran out of time. Your tutor uses it to set your target score and test date.</span></div>`;
   const head=pageHead(edit?"Study plan · "+PX.name:"Study plan",edit?"Pace and test date.":"Build your plan.",{sub:edit?"Change your test date or your pace. The schedule updates and your progress stays.":"Tell us your test date and we will suggest a pace. You can change either one at any time and the schedule updates."});
-  return `<div class="pg plpg">${head}<div class="plsetup"><div class="stack plsetup__l" style="gap:20px">${sec}${date}${pace}${base}</div>${plPreview(m,c,d)}</div></div>`;}
+  const spb=c.test?c.spare:null,blocked=!edit&&spb!=null&&spb<0&&c.T!==2;
+  const line2=c.test?(spb<0&&c.T!==2?`<span style="color:var(--warn)">Ends ${plural2(-spb,"day")} after your test</span>`:"Test "+esc(dFmt(c.test))):"No test date";
+  const bar=`<div class="plsticky"><div class="plsticky__t"><div class="lr-label" style="font-weight:700">${c.T} weeks · ends ${esc(dFmt(c.end))}</div><div class="lr-caption lr-muted">${line2}</div></div>${edit?`<button type="button" class="lr-btn lr-btn--primary" data-act="plan-save">Save changes</button>`:`<button type="button" class="lr-btn lr-btn--accent" data-act="plan-start"${blocked?" disabled":""}>Start plan${icon("arrow-right",18)}</button>`}</div>`;
+  return `<div class="pg plpg">${head}<div class="plsetup"><div class="stack plsetup__l" style="gap:20px">${sec}${date}${pace}${base}</div>${plPreview(m,c,d)}</div>${bar}</div>`;}
 function planLockedView(){
   const cat=plCatalog(),free=new Set(["Fallacies","Vocabulary"]);
   const U=PLAN.map((u,i)=>Object.assign({i,u},plCatUnit(u,cat)));
