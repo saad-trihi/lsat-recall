@@ -2604,7 +2604,7 @@ function libGrid(){
   const f=M.list.find(x=>x.key===act),one=S.libColl&&f.list.find(c=>c.name===S.libColl),cols=one?[one]:f.list;
   const back=one&&f.list.length>1?linkBtn(`Show all of ${FAM_NAME[f.key]||f.key}`,'data-act="libcat" data-id="'+esc(f.key)+'"',"chevron-left"):"";
   return (back?`<div>${back}</div>`:"")+cols.map(c=>{const multi=f.list.length>1,title=multi?c.name:(FAM_NAME[f.key]||f.key),key=c.name,l=lim[key]||12;
-    return shelf(title,f,c,p,{limit:l,more:key,study:true,status:c.locked.length&&!c.decks.length&&S.paywallOn?`<span class="lr-chip lr-chip--accent">${icon("lock",16)}Premium</span>`:c.locked.length&&S.paywallOn?`<span class="lr-chip lr-chip--quiet">Part free</span>`:S.paywallOn?`<span class="lr-chip lr-chip--good">${icon("check",16)}Free</span>`:""});}).join("")||deckGrid([],p);}
+    return shelf(title,f,c,p,{limit:l,more:key,study:true,status:c.locked.length&&!c.decks.length&&S.paywallOn?`<span class="lr-chip lr-chip--accent">${icon("lock",16)}Premium</span>`:c.locked.length&&S.paywallOn?`<span class="lr-chip lr-chip--quiet">Part free</span>`:S.paywallOn&&gated()?`<span class="lr-chip lr-chip--good">${icon("check",16)}Free</span>`:""});}).join("")||deckGrid([],p);}
 function joinView(){return `<form class="panel stack" id="join-form" style="max-width:520px;margin:30px auto;width:100%;padding:32px">
   <span class="logo" style="width:52px;height:52px;font-size:1.5rem;border-radius:14px">V</span><h1>Welcome to LSAT Recall</h1>
   <p class="muted">Enter the name your teacher knows you by. Your answers and progress are saved and visible to your teacher.</p>
@@ -2648,7 +2648,7 @@ function deckView(){
   const cards=d.cards||[],pi=Math.min(S.preview.i,Math.max(0,cards.length-1)),pc=cards[pi],tgt=f==="starred"&&star?"starred":"";
   const cat=d.mine?MINE_CAT:catOf(d),nm=deckNo(d),r=recommend(),rn=Math.min(SESSION_MAX,r.items.length);
   const avgD=cards.length?cards.reduce((m,c)=>m+diffOf(d,c),0)/cards.length:0;
-  const prem=S.paywallOn&&!d.mine?(PREM_CAT.some(x=>x.id===d.id)?`<span class="lr-chip lr-chip--accent">${icon("lock",16)}Premium</span>`:`<span class="lr-chip lr-chip--good">${icon("check",16)}Free</span>`):"";
+  const prem=S.paywallOn&&!d.mine?(PREM_CAT.some(x=>x.id===d.id)?`<span class="lr-chip lr-chip--accent">${icon(gated()?"lock":"crown",16)}Premium</span>`:`<span class="lr-chip lr-chip--good">${icon("check",16)}Free</span>`):"";
   const best=p.best&&p.best[d.id]?`<span class="lr-chip lr-chip--accent">Best match ${secs(p.best[d.id])}</span>`:"";
   const dueCard=st.due?`<span class="lr-chip lr-chip--info">${icon("calendar",16)}Due: ${st.due} ${plural(st.due,"card")}</span>`:"";
   const lvlRows=[0,1,2,3].map(i=>`<div class="spread" style="gap:10px;flex-wrap:nowrap">${mastery(i)}<span class="lr-label lr-num">${st.c[i]}</span></div>`).join("");
@@ -3441,7 +3441,7 @@ function libModel(){
     f.open=f.list.reduce((m,c)=>m+c.decks.length,0);return f;});
   list.sort((a,b)=>((b.open>0)-(a.open>0))||FAM_ORDER.indexOf(a.key)-FAM_ORDER.indexOf(b.key));
   return {list,total:list.reduce((m,f)=>m+f.n+f.ln,0),cards:list.reduce((m,f)=>m+f.cards+f.lcards,0)};}
-const famStatus=f=>!S.paywallOn?"":f.ln&&!f.n?`<span class="lr-chip lr-chip--accent">${icon("lock",16)}Premium</span>`:f.ln?`<span class="lr-chip lr-chip--quiet">Part free</span>`:`<span class="lr-chip lr-chip--good">${icon("check",16)}Free</span>`;
+const famStatus=f=>!(S.paywallOn&&gated())?"":f.ln&&!f.n?`<span class="lr-chip lr-chip--accent">${icon("lock",16)}Premium</span>`:f.ln?`<span class="lr-chip lr-chip--quiet">Part free</span>`:`<span class="lr-chip lr-chip--good">${icon("check",16)}Free</span>`;
 function shelf(title,f,c,p,o){ // c: {decks,locked}; o: {limit, link}
   const all=c.decks.map(d=>({d})).concat(c.locked.map(t=>({t}))),shown=all.slice(0,o.limit),cat=c.name;
   const nOpen=c.decks.length,cards=c.decks.reduce((m,d)=>m+(d.cards||[]).length,0)+c.locked.reduce((m,t)=>m+t.n,0);
