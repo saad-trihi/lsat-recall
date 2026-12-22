@@ -1589,6 +1589,9 @@ label.plchk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--p
 
 /* on phones Today is re-ordered with explicit order values (see 40_screens.css): keep the new cards in their place */
 @media (max-width:900px){.today>.askcard{order:2}.today>.askcard--quiet{order:9}}
+/* teacher Growth page: four headline numbers, two by two until there is room for four in a row */
+.sumstats--4{grid-template-columns:1fr 1fr}
+@media (min-width:1340px){.sumstats--4{grid-template-columns:repeat(4,1fr)}}
 
 </style>
 
@@ -2547,8 +2550,9 @@ function topicsPanel(p,decks){const ts=topicStats(p,decks);if(ts.length<2)return
 function homeView(){
   const decks=curDecks(),p=S.me||freshMe(S.myName),ov=overall(p,decks),mist=allItems(decks,p).filter(x=>isMistake(x.st)).length;
   const name=(S.me&&S.me.name)||S.myName,first=name?String(name).trim().split(/\s+/)[0]:"",streak=streakOf(p.days);
-  const today=(p.daily||{})[dayKey()]||0,goal=p.goal||20,N=ov.due>0?Math.min(SESSION_MAX,ov.due):Math.min(NEW_PER_SESSION,ov.fresh);
-  const plan=todayPlan(p,ov,mist,N,today,goal),pcGoal=Math.min(100,Math.round(100*today/goal));
+  const cap=gated()?newLeft():Infinity,capped=ov.due<=0&&ov.fresh>0&&cap===0;/* free plan: the hero must agree with the daily limit */
+  const today=(p.daily||{})[dayKey()]||0,goal=p.goal||20,N=ov.due>0?Math.min(SESSION_MAX,ov.due):Math.min(NEW_PER_SESSION,ov.fresh,cap);
+  const plan=capped?{t:"That’s all the new cards for today.",sub:`The free plan opens ${FREE_NEW_PER_DAY} new cards a day. Reviews of cards you have learned stay unlimited, and tomorrow brings ${FREE_NEW_PER_DAY} more.`,short:"New cards are back tomorrow.",go:false}:todayPlan(p,ov,mist,N,today,goal),pcGoal=Math.min(100,Math.round(100*today/goal));
   const date=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
   const streakChip=`<span class="lr-chip lr-chip--accent lr-chip--lg">${icon("flame",16)}${streak?`<span>${streak}<span class="only-wide">-day streak</span></span>`:`<span><span class="only-wide">No streak yet</span><span class="only-narrow">0</span></span>`}</span>`;
   const goalSel=`<select class="pill-goal" id="goal-select" aria-label="Daily goal">${[10,20,40,60,100].map(g=>`<option ${g===goal?"selected":""}>${g}</option>`).join("")}</select>`;
@@ -3651,8 +3655,9 @@ function progressView(){
     <section class="lr-card rvpanel"><div class="spread" style="flex-wrap:wrap;gap:10px"><div class="lr-heading">Where your cards are</div>${masteryLegend()}</div>${mbar(ov.c)}<div class="pglev">${[0,1,2,3].map(l=>`<div><span class="lr-num pglev__n">${ov.c[l]}</span><span class="lr-caption lr-muted">${LEVELS[l]}</span></div>`).join("")}</div></section>
     <div class="rvtwo"><section class="lr-card rvpanel"><div class="spread"><div class="lr-heading">Activity</div><span class="lr-caption lr-muted">Last 14 days</span></div>${dayBars(p.daily)}</section>${rvForecast(p,decks)}</div>
     ${pgCalendar(p)}${topicsPanel(p,decks)}${whyHome(p)}</div>`;}
-const freeCardTotal=()=>BUILTIN.reduce((a,d)=>a+((d.cards||[]).length),0);
-const premCardTotal=()=>PREM_CAT.filter(x=>!x.s).reduce((a,x)=>a+(x.n||0),0);
+function catTotals(){const all=S.decks||[],have=new Set(all.map(d=>d.id));let open=0,lock=0;all.forEach(d=>{if(d.published&&!d.mine)open+=(d.cards||[]).length;});PREM_CAT.forEach(x=>{if(!have.has(x.id))lock+=(x.n||0);});return {open,lock,all:open+lock};}
+const freeCardTotal=()=>catTotals().open;
+const premCardTotal=()=>catTotals().lock;
 function upPlan(id,title,price,per,note,best,save){
   return `<div class="lr-plan${best?" lr-plan--best":""}"><div class="spread" style="gap:10px"><div class="lr-heading">${esc(title)}</div><span class="row" style="gap:6px;flex-wrap:nowrap">${best?`<span class="lr-chip lr-chip--accent">${icon("star",14)}Best value</span>`:""}${save?`<span class="lr-chip lr-chip--good">${esc(save)}</span>`:""}</span></div>
     <div class="row" style="gap:10px;align-items:baseline;flex-wrap:nowrap"><span class="lr-plan__price">${esc(price)}</span><span class="lr-body lr-muted">${esc(per)}</span></div>
@@ -4429,7 +4434,7 @@ function gPick(screen,list){
   if(!c)return "";g.sess.pick[key]=c.id;return askCard(c.id+"@"+screen,Object.assign({},c.make()));}
 const gScreenOf=el=>{const a=el&&el.closest&&el.closest("[data-ask]");const s=a?String(a.dataset.ask):"";return s.indexOf("@")>0?s.slice(s.indexOf("@")+1):"";};
 function gLockedColls(){const have=new Set((S.decks||[]).map(d=>d.id)),seen={};
-  PREM_CAT.forEach(x=>{if(x.s||have.has(x.id)||!inTrack({id:x.id,title:x.t,category:x.c}))return;const o=seen[x.c]||(seen[x.c]={name:x.c,decks:0,cards:0});o.decks++;o.cards+=x.n;});
+  PREM_CAT.forEach(x=>{if(have.has(x.id)||!inTrack({id:x.id,title:x.t,category:x.c}))return;const o=seen[x.c]||(seen[x.c]={name:x.c,decks:0,cards:0});o.decks++;o.cards+=x.n;});
   return Object.values(seen).sort((a,b)=>catRank(a.name)-catRank(b.name)||a.name.localeCompare(b.name));}
 const collLabel=c=>String(c||"").replace(/^(LR|RC) · /,"");
 const priceLine="$19 a month, or $49 for 3 months";
@@ -4582,7 +4587,7 @@ function growthView(){
   const wk=`<div class="lr-card" style="padding:20px 24px"><div class="lr-heading" style="margin:0 0 6px">Free week</div><div class="lr-body lr-soft">${trialStarted?`${trialStarted} ${plural(trialStarted,"student has","students have")} started it. ${trialActive0} still in it, ${trialWon} on Premium since.`:"Nobody has started one yet."}</div></div>`;
   const pv=`<div class="lr-card" style="padding:20px 24px"><div class="lr-heading" style="margin:0 0 6px">Free preview</div><div class="lr-body lr-soft">${agg.taste?`${agg.taste.shown} started, ${(agg.tastedone||{}).shown||0} finished${tries.q?`, average score ${Math.round(100*tries.sum/tries.q)}%`:""}. ${(agg.tasteend||{}).click||0} tapped Unlock afterwards.`:"Nobody has tried one yet."}</div></div>`;
   return `<div class="pg stack" style="gap:24px">${pageHead("Valedictorian Prep · growth","Growth",{sub:"How often each ask is seen and tapped, and who ends up on Premium.",right:`<button type="button" class="lr-btn lr-btn--outline" data-act="growth-refresh">${icon("refresh",18)}Refresh</button>`})}
-    <div class="sumstats">${kpi("Free students",free,"on the free plan")}${kpi("In their free week",trial,"Premium for 7 days")}${kpi("Premium",prem,"paying or granted by you")}${kpi("Asked for a tutor",callTaps,"taps on “Talk to a tutor”")}</div>
+    <div class="sumstats sumstats--4">${kpi("Free students",free,"on the free plan")}${kpi("In their free week",trial,"Premium for 7 days")}${kpi("Premium",prem,"paying or granted by you")}${kpi("Asked for a tutor",callTaps,"taps on “Talk to a tutor”")}</div>
     <section class="stack" style="gap:12px">${sectionHead("Every ask","",`${withData} of ${rows.length} students have recorded activity so far`)}${tbl}</section>
     <div class="grid2" style="gap:16px">${wk}${pv}</div>
     <p class="lr-caption lr-muted" style="margin:0;max-width:640px">“Later on Premium” counts students who are on Premium now and whose last tapped ask was this one. It shows which asks come before a purchase, not proof that they caused it. Small numbers are noise: look for patterns over a few weeks.</p></div>`;}
