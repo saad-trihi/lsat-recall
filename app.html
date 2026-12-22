@@ -1830,7 +1830,7 @@ const PREM_FEATURES=[["Every collection","All 17 Logical Reasoning and Reading C
 function lockedView(tab){
   const t=tab==="plan"?["Study plan","A day-by-day plan to your test date, paced to the cards you still have to learn."]:["Reminders","Get a nudge when cards are due, so you review right before you would forget."];
   return `<div class="pg stack" style="gap:24px">${pageHead("Premium",t[0],{sub:t[1]})}<div class="lr-card lockcard"><span class="lockcard__ic">${icon("lock",24)}</span><div class="stack" style="gap:6px;flex:1;min-width:0"><div class="lr-heading">${esc(t[0])} is part of Premium.</div><p class="lr-body lr-soft" style="margin:0">The free plan covers Fallacies and Vocabulary with Learn and Flashcards. Premium unlocks everything.</p></div><button type="button" class="lr-btn lr-btn--accent lr-btn--lg" data-act="upgrade-open" data-id="${tab}">See Premium</button></div></div>`;}
-function planStrip(){if(!gated())return "";const left=newLeft(),fN=freeCardTotal(),tot=fN+premCardTotal(),pc=Math.max(3,Math.min(100,Math.round(100*fN/Math.max(1,tot)))),n=gTestDays();
+function planStrip(){if(!gated()||trialPending())return "";const left=newLeft(),fN=freeCardTotal(),tot=fN+premCardTotal(),pc=Math.max(3,Math.min(100,Math.round(100*fN/Math.max(1,tot)))),n=gTestDays();
   const meter=GROWTH.stickers?`<div class="stripx__meter"><div class="stripx__bar" role="img" aria-label="${fN} of ${tot} cards unlocked"><i style="width:${pc}%"></i></div><span class="lr-caption lr-muted">${fN.toLocaleString()} of ${tot.toLocaleString()} cards unlocked</span>${n!=null&&n>=0?`<span class="lr-chip lr-chip--accent" style="height:24px;padding:0 10px;font-size:12px">${icon("calendar",14)}${n===0?"Test day":n+" "+plural(n,"day")+" to your LSAT"}</span>`:""}</div>`:"";
   return `<div class="lr-panel strip stripx"><span class="lr-chip lr-chip--quiet">${icon("user",16)}Free plan</span><span class="lr-body lr-soft grow">${left?`${left} of ${FREE_NEW_PER_DAY} new cards left today.`:`You’ve used today’s ${FREE_NEW_PER_DAY} new cards.`} Reviews of cards you have learned stay unlimited.</span><button class="lr-btn lr-btn--outline lr-btn--sm" data-act="upgrade-open" data-id="strip">See Premium</button>${meter}</div>`;}
 function lockedCollections(){if(!gated())return "";const g={};PREM_CAT.forEach(x=>{const o=g[x.c]=g[x.c]||{name:x.c,d:0,n:0};o.d++;o.n+=x.n;});
@@ -1869,7 +1869,7 @@ function upgradeView(){
 function blockedView(){return `<div class="pg" style="max-width:520px;margin:48px auto"><div class="lr-card lockcard" style="flex-direction:column;align-items:flex-start;gap:16px;padding:32px"><span class="lockcard__ic">${icon("lock",24)}</span><div class="stack" style="gap:6px"><h1 style="margin:0">Account paused</h1><p class="lr-body lr-soft" style="margin:0">Your teacher has paused this account. Contact them if you think this is a mistake.</p></div><button type="button" class="lr-btn lr-btn--outline" data-act="acct-out">Sign out</button></div></div>`;}
 /* teacher: users and plans */
 const PLAN_LABEL={free:"Free",comp:"Premium (teacher)",paid:"Premium (teacher)"};
-function userPlanOf(uid){const p=(S.plansAll||{})[uid],subs=(S.subsAll||{})[uid]||[],act=subs.find(s=>s.status==="active"||s.status==="trialing"),g=(S.gAll||{})[uid],used=g&&g.tms>0?Math.min(TRIAL_MS,g.tms):0;
+function userPlanOf(uid){const p=(S.plansAll||{})[uid],subs=(S.subsAll||{})[uid]||[],act=subs.find(s=>s.status==="active"||s.status==="trialing"),used=(tuLoadAll(),tuUsedOf(uid));
   if(p&&p.blocked)return {k:"blocked",label:"Blocked",cls:"bad"};if(act)return {k:"paid",label:"Premium (Stripe)",cls:"good"};
   if(isTrialPlan(p)&&compOk(p)&&used>=TRIAL_MS)return {k:"expired",label:"Free trial used up",cls:"",trial:true};
   if(isTrialPlan(p)&&compOk(p))return {k:"comp",label:"Free trial · "+fmtHm(used,1)+" of "+GROWTH.trialHours+" h used, until "+fmtDay(p.until),cls:"info",trial:true};
@@ -1906,7 +1906,7 @@ function userDetail(uid){const r=userRows().find(x=>x.id===uid);if(!r)return "";
   const tier=p.tier==="comp"||p.tier==="paid"?"comp":"free",until=p.until?new Date(p.until).toISOString().slice(0,10):"";
   return `<div class="panel stack" id="user-detail"><div class="spread"><div><h2>${esc(r.name||r.email)}</h2><div class="small muted">${esc(r.email)}</div></div><button class="btn ghost" data-act="user-close">Close</button></div>
   ${subs.length?`<p class="small">Stripe: ${subs.map(s=>`<span class="chip ${s.status==="active"||s.status==="trialing"?"good":"bad"}">${esc(String(s.status).replace(/_/g," "))}</span>`).join(" ")} Manage or refund in the Stripe dashboard.</p>`:`<p class="small muted">No Stripe subscription.</p>`}
-  ${isTrialPlan(p)?`<p class="small">${compOk(p)&&!(((S.gAll||{})[uid]||{}).tms>=TRIAL_MS)?`On a free trial until ${esc(fmtDay(p.until))}.`:"Their free trial has ended."} ${((S.gAll||{})[uid]||{}).tms>0?`${esc(fmtHm(Math.min(TRIAL_MS,(S.gAll[uid]).tms),1))} of ${GROWTH.trialHours} hours used. `:""}Saving a plan below replaces it.</p>`:""}
+  ${isTrialPlan(p)?`<p class="small">${compOk(p)&&tuUsedOf(uid)<TRIAL_MS?`On a free trial until ${esc(fmtDay(p.until))}.`:"Their free trial has ended."} ${tuUsedOf(uid)>0?`${esc(fmtHm(tuUsedOf(uid),1))} of ${GROWTH.trialHours} hours used. `:""}Saving a plan below replaces it.</p>`:""}
   <div class="grid2"><label class="field"><span class="label">Plan you give them</span><select id="ud-tier"><option value="free" ${tier==="free"?"selected":""}>Free</option><option value="comp" ${tier==="comp"?"selected":""}>Premium</option></select></label>
   <label class="field"><span class="label">Premium until (empty = no end date)</span><input type="date" id="ud-until" value="${esc(until)}"></label></div>
   <label class="field"><span class="label">Note (only you see this)</span><input id="ud-note" maxlength="200" value="${esc(p.note||"")}"></label>
@@ -4399,14 +4399,14 @@ function askLabel(id){const s=String(id),i=s.indexOf("@"),j=s.indexOf(":");
   if(j>0)return (ASKN[s.slice(0,j)]||s.slice(0,j))+" · "+(ASKW[s.slice(j+1)]||s.slice(j+1));
   return ASKN[s]||s;}
 const gPath=()=>"progress/"+S.uid+"/sessions/growth";
-const gBlank=()=>({v:1,shown:{},click:{},dismiss:{},cool:{},lastShown:{},last:null,tries:{},test:"",tms:0,tend:0});
+const gBlank=()=>({v:1,shown:{},click:{},dismiss:{},cool:{},lastShown:{},last:null,tries:{},test:""});
 function gMerge(x){const d=gBlank();if(x&&typeof x==="object")Object.keys(d).forEach(k=>{if(x[k]!=null&&typeof x[k]===typeof d[k])d[k]=x[k];});return d;}
 function gEnsure(){
   if(S.g&&S.g.uid===S.uid)return;if(!S.db||!S.uid)return;
   const g=S.g={uid:S.uid,loaded:false,local:!!S.isOwner,d:gBlank(),sess:{shown:{},pick:{}}};
   if(g.local){g.loaded=true;return;}
-  S.db.doc(gPath()).get().then(sn=>{if(S.g!==g)return;g.d=gMerge(sn&&sn.exists?sn.data():null);g.loaded=true;if(isTrialPlan(S.plan)){trialSync();entChanged();}else render({fromData:true});})
-    .catch(()=>{if(S.g!==g)return;g.loaded=true;g.local=true;if(isTrialPlan(S.plan))entChanged();});}
+  S.db.doc(gPath()).get().then(sn=>{if(S.g!==g)return;g.d=gMerge(sn&&sn.exists?sn.data():null);g.loaded=true;render({fromData:true});})
+    .catch(()=>{if(S.g!==g)return;g.loaded=true;g.local=true;});}
 let gTimer=null;
 function gSave(){const g=S.g;if(!g||g.local||!g.loaded||S.isOwner)return;clearTimeout(gTimer);
   gTimer=setTimeout(()=>{try{save(gPath(),Object.assign({},g.d,{at:Date.now()}));}catch(e){}},1500);}
@@ -4417,7 +4417,7 @@ function gDismiss(ask,days){const g=S.g;if(!g||!g.loaded)return;g.d.cool[ask]=Da
 const gCool=ask=>!!(S.g&&S.g.d.cool[ask]&&S.g.d.cool[ask]>Date.now());
 const quietNow=()=>!!(S.plan&&S.plan.quiet);
 const gAudience=()=>S.mode==="student"&&!!S.paywallOn&&!quietNow()&&!isBlocked();
-const gActive=()=>gAudience()&&gated()&&!!S.g&&S.g.loaded;
+const gActive=()=>gAudience()&&gated()&&!!S.g&&S.g.loaded&&!trialPending();
 const proTag=()=>GROWTH.stickers&&gated()?`<span class="protag" title="Part of Premium">PRO</span>`:"";
 const gTest=()=>(S.g&&S.g.d.test)||"";
 function gTestDays(){const t=gTest();if(!/^\d{4}-\d{2}-\d{2}$/.test(t))return null;const d=new Date(t+"T09:00:00");if(isNaN(d))return null;return Math.ceil((dayStart(d.getTime())-dayStart(Date.now()))/DAY);}
@@ -4459,7 +4459,7 @@ function sumAsk(r){
     {id:"test",pri:1,when:n!=null&&n>=0,make:()=>({ic:"calendar",title:n===0?"Your LSAT is today":`${n} ${plural(n,"day")} until your LSAT`,text:"Tomorrow’s review is already scheduled. A Study plan would schedule everything else up to test day.",cta:"See the Study plan",to:"tab",arg:"plan"})},
     {id:"try",pri:2,flag:"taste",when:!!sug,make:()=>({ic:"target",title:`Try ${tasteCount(sug.name)} real ${collLabel(sug.name)} questions`,text:"A free preview from the premium library. No card, no sign-up.",cta:`Try ${tasteCount(sug.name)} free`,to:"taste-open",arg:sug.name})}]);}
 function callCard(screen){
-  const ask="call@"+screen;if(!GROWTH.call||!gAudience()||!(gated()||trialActive())||!S.g||!S.g.loaded||gCool(ask))return "";gSeen(ask);
+  const ask="call@"+screen;if(!GROWTH.call||!gAudience()||!(gated()||trialActive())||!S.g||!S.g.loaded||trialPending()||gCool(ask))return "";gSeen(ask);
   return `<div class="lr-card askcard askcard--quiet" data-ask="${esc(ask)}"><span class="askcard__ic">${icon("users",20)}</span><div class="askcard__t"><b>Stuck on a score? Talk to a tutor.</b><span>Valedictorian Prep runs one-to-one LSAT tutoring and bootcamps. Tell us where you are stuck.</span></div><button type="button" class="lr-btn lr-btn--outline lr-btn--sm" data-act="ask-go" data-ask="${esc(ask)}" data-to="call-open" data-arg="">Email us</button><button type="button" class="askcard__x" data-act="ask-x" data-ask="${esc(ask)}" data-days="${GROWTH.callCoolDays}" aria-label="Not now" title="Not now">${icon("x",16)}</button></div>`;}
 Object.assign(ACT,{
   "upgrade-open"(el,id){gClick("up:"+(id||"general"));upsell(id||"");},
@@ -4529,13 +4529,14 @@ document.addEventListener("keydown",e=>{
   else if(t.picked!=null&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ACT["taste-next"]();}});
 const TRIAL_DAYS=GROWTH.trialDays,TRIAL_MS=GROWTH.trialHours*36e5,TRIAL_IDLE_MS=90e3;
 const isTrialPlan=p=>!!(p&&p.trial&&p.tier==="comp");
-const trialOpen=()=>isTrialPlan(S.plan)&&compOk(S.plan)&&!!(S.g&&S.g.loaded)&&!S.trialSpent;
+const trialOpen=()=>isTrialPlan(S.plan)&&compOk(S.plan)&&!!(S.tu&&S.tu.loaded&&S.tu.uid===S.uid)&&!S.trialSpent;
 const trialActive=()=>S.mode==="student"&&trialOpen();
+const trialPending=()=>isTrialPlan(S.plan)&&compOk(S.plan)&&!(S.tu&&S.tu.loaded&&S.tu.uid===S.uid);
 const trialLeft=()=>{const p=S.plan;return isTrialPlan(p)&&p.until?Math.max(0,Math.ceil((p.until-Date.now())/DAY)):0;};
-const trialUsed=()=>Math.min(TRIAL_MS,Math.max(0,(S.g&&S.g.d&&S.g.d.tms)||0));
+const trialUsed=()=>Math.min(TRIAL_MS,Math.max(0,(S.tu&&S.tu.tms)||0));
 const trialMsLeft=()=>Math.max(0,TRIAL_MS-trialUsed());
 const trialEnded=()=>isTrialPlan(S.plan)&&(!compOk(S.plan)||!!S.trialSpent);
-const trialEndedAt=()=>{const p=S.plan,t=S.g&&S.g.d&&S.g.d.tend;return Math.min(p&&p.until?p.until:Infinity,t>0?t:Infinity);};
+const trialEndedAt=()=>{const p=S.plan,t=trialUsed()>=TRIAL_MS&&S.tu&&S.tu.at;return Math.min(p&&p.until?p.until:Infinity,t>0?t:Infinity);};
 function fmtHm(ms,down){const m=Math.max(0,(down?Math.floor:Math.ceil)((ms||0)/6e4)),h=Math.floor(m/60),r=m%60;return h?(r?h+" h "+r+" min":h+" h"):(m?m+" min":"0 min");}
 const trialHoursTxt=()=>GROWTH.trialHours+" "+plural(GROWTH.trialHours,"hour");
 function trialAvailable(){
@@ -4546,36 +4547,46 @@ async function trialStart(src){
   if(S.isOwner){toast("This is a preview. Students can start their free trial here.");return;}
   if(!trialAvailable()||S.trialBusy)return;S.trialBusy=true;
   const now=Date.now(),d={tier:"comp",trial:true,trialAt:now,until:now+TRIAL_DAYS*DAY,blocked:false,note:"Free trial",by:S.uid,updatedAt:now,$raw:true};
-  try{await S.db.doc("plans/"+S.uid).set(d);gClick("trial:"+(src||"offer"));toast("Your free trial has started. Everything is unlocked for "+trialHoursTxt()+" of study, over the next "+TRIAL_DAYS+" days.");}
+  try{await S.db.doc("plans/"+S.uid).set(d);S.tu={uid:S.uid,loaded:true,tms:0,at:0,dirty:false};gClick("trial:"+(src||"offer"));toast("Your free trial has started. Everything is unlocked for "+trialHoursTxt()+" of study, over the next "+TRIAL_DAYS+" days.");}
   catch(e){if(src!=="auto")toast("Couldn’t start your free trial. Check your connection and that your device’s date and time are right, then try again.");}
   S.trialBusy=false;render({fromData:true});}
 function trialAuto(){if(!GROWTH.trial||S.isOwner)return;let n=0;const t=setInterval(()=>{n++;if(S.entLoaded){clearInterval(t);if(trialAvailable())trialStart("auto");}else if(n>30)clearInterval(t);},400);}
 let trialTimer=null,trialTimerFor=0;
-function trialWatch(){const p=S.plan;if(!isTrialPlan(p)||!p.until||trialTimerFor===p.until)return;trialTimerFor=p.until;clearTimeout(trialTimer);
+function trialWatch(){tuEnsure();const p=S.plan;if(!isTrialPlan(p)||!p.until||trialTimerFor===p.until)return;trialTimerFor=p.until;clearTimeout(trialTimer);
   const ms=p.until-Date.now()+1500;if(ms>0&&ms<2147483000)trialTimer=setTimeout(()=>{try{entChanged();}catch(e){}},ms);}
+const tuPath=()=>"trialuse/"+S.uid;
+function tuEnsure(){
+  if(S.isOwner||!S.db||!S.uid||!isTrialPlan(S.plan)||(S.tu&&S.tu.uid===S.uid))return;
+  const t=S.tu={uid:S.uid,loaded:false,tms:0,at:0,dirty:false};
+  S.db.doc(tuPath()).get().then(sn=>{if(S.tu!==t)return;if(sn&&sn.exists){const x=sn.data()||{};t.tms=Math.max(0,Math.floor(+x.tms||0));t.at=+x.at||0;}t.loaded=true;trialSync();entChanged();})
+    .catch(()=>{if(S.tu!==t)return;t.loaded=true;entChanged();});}
+function tuSave(){const t=S.tu;if(!t||!t.loaded||!t.dirty||S.isOwner)return;t.dirty=false;t.at=Date.now();
+  try{save(tuPath(),{tms:Math.min(TRIAL_MS,Math.floor(t.tms)),at:t.at,by:S.uid,$raw:true});}catch(e){}}
+function tuLoadAll(){
+  if(!S.isOwner||!S.db||S.tuLoading||S.tuAt)return;S.tuLoading=true;
+  S.db.collection("trialuse").get().then(q=>{S.tuAll={};q.docs.forEach(d=>{S.tuAll[d.id]=d.data()||{};});S.tuAt=Date.now();S.tuLoading=false;render({fromData:true});})
+    .catch(()=>{S.tuAll=S.tuAll||{};S.tuAt=Date.now();S.tuLoading=false;});}
+const tuUsedOf=uid=>{const x=(S.tuAll||{})[uid];return x&&x.tms>0?Math.min(TRIAL_MS,x.tms):0;};
 let trialLastTick=0,trialLastInput=Date.now(),trialLastSave=0;
 ["keydown","pointerdown","pointermove","touchstart","wheel","scroll"].forEach(ev=>document.addEventListener(ev,()=>{trialLastInput=Date.now();},{capture:true,passive:true}));
 const trialStudyTab=()=>S.tab==="session"||S.tab==="test"||S.tab==="match";
 const trialBusyTab=()=>trialStudyTab()||S.tab==="summary";
 function trialSync(){
-  if(S.isOwner||!isTrialPlan(S.plan)||!S.g||!S.g.loaded)return;
+  if(S.isOwner||!isTrialPlan(S.plan)||!S.tu||!S.tu.loaded)return;
   const want=trialUsed()>=TRIAL_MS&&!trialBusyTab();
   if(want===!!S.trialSpent)return;
-  S.trialSpent=want;
-  if(want&&!(S.g.d.tend>0)){S.g.d.tend=Date.now();gSave();}
-  entChanged();}
+  S.trialSpent=want;entChanged();}
 function trialTick(){
   const now=Date.now(),dt=Math.min(3000,now-trialLastTick);trialLastTick=now;
-  if(S.mode!=="student"||S.isOwner||!isTrialPlan(S.plan)||!S.g||!S.g.loaded)return;
+  if(S.mode!=="student"||S.isOwner||!isTrialPlan(S.plan)||!S.tu||!S.tu.loaded)return;
   if(trialOpen()&&dt>0&&!document.hidden&&trialStudyTab()&&now-trialLastInput<TRIAL_IDLE_MS){
-    const d=S.g.d,was=d.tms||0;d.tms=Math.min(TRIAL_MS,was+dt);
-    if(now-trialLastSave>15e3){trialLastSave=now;gSave();}
-    if(was<TRIAL_MS&&d.tms>=TRIAL_MS){d.tend=now;trialLastSave=now;gSave();toast("That was your last minute of free Premium. Finish this session. Premium locks when you are done.");}}
+    const t=S.tu,was=t.tms||0;t.tms=Math.min(TRIAL_MS,was+dt);t.dirty=true;
+    if(now-trialLastSave>15e3){trialLastSave=now;tuSave();}
+    if(was<TRIAL_MS&&t.tms>=TRIAL_MS){trialLastSave=now;tuSave();toast("That was your last minute of free Premium. Finish this session. Premium locks when you are done.");}}
   trialSync();}
 setInterval(trialTick,1000);
-const trialFlush=()=>{const g=S.g;if(!g||g.local||!g.loaded||S.isOwner||!isTrialPlan(S.plan))return;clearTimeout(gTimer);try{save(gPath(),Object.assign({},g.d,{at:Date.now()}));}catch(e){}};
-document.addEventListener("visibilitychange",()=>{if(document.hidden)trialFlush();});
-window.addEventListener("pagehide",trialFlush);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)tuSave();});
+window.addEventListener("pagehide",tuSave);
 function trialStrip(){
   if(!trialActive())return "";trialWatch();
   const used=trialUsed(),left=TRIAL_MS-used,days=trialLeft(),out=left<=0,hot=out||left<=36e5||days<=2;
@@ -4604,14 +4615,14 @@ function gLoadAll(){
 const gpct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
 function growthView(){
   if(!S.isOwner)return homeView();
-  gLoadAll();
+  gLoadAll();tuLoadAll();
   const rows=userRows(),all=S.gAll||{},pls=S.plansAll||{};
   let free=0,trial=0,prem=0,paused=0,withData=0;
   const agg={},add=id=>agg[id]||(agg[id]={shown:0,click:0,dismiss:0,later:0});
   const tries={n:0,sum:0,q:0};let trialStarted=0,trialActive0=0,trialWon=0,trialRanOut=0,trialMs=0;
   rows.forEach(r=>{const k=r.plan,p=pls[r.id]||{},g=all[r.id],premiumNow=k.k==="paid"||(k.k==="comp"&&!k.trial);
     if(k.k==="blocked")paused++;else if(k.trial&&k.k==="comp")trial++;else if(premiumNow)prem++;else free++;
-    if(p.trialAt){trialStarted++;const u=g&&g.tms>0?Math.min(TRIAL_MS,g.tms):0;trialMs+=u;if(u>=TRIAL_MS)trialRanOut++;if(k.trial&&k.k==="comp")trialActive0++;else if(premiumNow)trialWon++;}
+    if(p.trialAt){trialStarted++;const u=tuUsedOf(r.id);trialMs+=u;if(u>=TRIAL_MS)trialRanOut++;if(k.trial&&k.k==="comp")trialActive0++;else if(premiumNow)trialWon++;}
     if(!g)return;withData++;
     ["shown","click","dismiss"].forEach(kind=>{const m=g[kind]||{};Object.keys(m).forEach(a=>{add(a)[kind]+=m[a];});});
     if(premiumNow&&g.last&&g.last.ask)add(g.last.ask).later++;
@@ -4630,7 +4641,7 @@ function growthView(){
     <div class="grid2" style="gap:16px">${wk}${pv}</div>
     <p class="lr-caption lr-muted" style="margin:0;max-width:640px">“Later on Premium” counts students who are on Premium now and whose last tapped ask was this one. It shows which asks come before a purchase, not proof that they caused it. Small numbers are noise: look for patterns over a few weeks.</p></div>`;}
 Object.assign(ACT,{
-  "growth-refresh"(){S.gAt=0;S.gAll={};render({keepScroll:true});},
+  "growth-refresh"(){S.gAt=0;S.gAll={};S.tuAt=0;S.tuAll={};render({keepScroll:true});},
   async "user-save"(el,id){const g=x=>document.getElementById(x),tier=g("ud-tier").value,u=g("ud-until").value,until=tier==="comp"&&u?Date.parse(u+"T23:59:59"):0;
     if(tier==="comp"&&u&&isNaN(until)){toast("That date isn't valid.");return;}
     try{await setPlan(id,{tier,until,note:g("ud-note").value.trim().slice(0,200),blocked:g("ud-blocked").checked,quiet:!!(g("ud-quiet")&&g("ud-quiet").checked)});S.userOpen=null;S.lock=false;toast("Saved.");render({keepScroll:true});}catch(e){toast("Couldn't save. Check your connection.");}}
